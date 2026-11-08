@@ -1,24 +1,36 @@
-# Value / State / Event — the Reactive Core
+# Value / State / Event / Signal — the Reactive Core
 
 Examples lifted from the compiled manual. Source: `codion/common/reactive/`.
 This substrate is everywhere — models expose it, UI builders bind to it. It is
 synchronous: listeners run on the thread that mutates; anything linked to a
 Swing component must be mutated on the EDT.
 
-## Event
+## Event and Signal
+
+An `Event` carries no data, a `Signal<T>` carries data:
 
 ```java
-Event<String> event = Event.event();
+Event event = Event.event();
+Sensor sensor = event.sensor();                 // can listen, cannot trigger
+sensor.addListener(() -> System.out.println("occurred"));   // Runnable
+event.run();                                    // notifies the listeners
 
-Observer<String> observer = event.observer();   // can listen, cannot trigger
-
-observer.addListener(() -> System.out.println("occurred"));   // Runnable
-observer.addConsumer(data -> System.out.println(data));       // Consumer<T>
-
-event.run();            // trigger without data
-event.accept("info");   // trigger with data (both kinds of listeners fire)
+Signal<String> signal = Signal.signal();
+Observer<String> observer = signal.observer();  // can listen, cannot trigger
+observer.addListener(() -> System.out.println("occurred")); // Runnable, ignores the data
+observer.addConsumer(data -> System.out.println(data));     // Consumer<T>
+signal.accept("info");                          // notifies listeners and consumers
 ```
-Expose `Observer<T>` from your classes, keep the `Event` private.
+Expose the `Sensor` of an event and the `Observer<T>` of a signal from your
+classes, keep the `Event`/`Signal` private. Every `Observer` is a `Sensor`, so
+a method that only needs to know that something happened takes a `Sensor` and
+accepts an event, a signal, a value or a state alike. An `Event` has no
+consumers and a `Signal` has no `run()`: data can't go missing by accident.
+
+Packages: `...reactive.event.Event`, `...reactive.signal.Signal`,
+`...reactive.sensor.Sensor`, `...reactive.observer.Observer`,
+`...reactive.observable.Observable`, `...reactive.value.Value`,
+`...reactive.state.State`, all under `is.codion.common`.
 
 ## Value
 

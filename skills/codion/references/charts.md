@@ -70,7 +70,7 @@ public final class AnalyticsModel {
 }
 ```
 Chinook's `TopArtists` variant refreshes on a genre combo selection
-(`EntityComboBoxModel.builder()...onItemSelected(this::refresh)`) — chart
+(`SwingEntityComboBoxModel.builder()...onSelectedItem(this::refresh)`) — chart
 filters as model logic, not UI logic.
 
 **Threading:** table-model consumers fire on the EDT — mutate datasets there

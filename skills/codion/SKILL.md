@@ -56,7 +56,8 @@ implementation details — see world (`world-domain-api` / `world-domain` /
 `world-client` / `world-server`) for the cleanest example of the split.
 
 Beneath everything sits a synchronous reactive core: `Value<T>` (observable
-value), `State` (observable boolean), `Event<T>` — linked, combined, and bound
+value), `State` (observable boolean), `Event` and `Signal<T>` (without and
+with data) — linked, combined, and bound
 to UI components by the framework. You rarely add listeners to Swing components
 directly; you observe and link values.
 

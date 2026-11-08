@@ -61,6 +61,8 @@ title.set("Master of Puppets");
 editor().entity().exists()      // ObservableState: is this a persisted entity?
 editor().entity().modified()    // ObservableState: unsaved changes?
 editor().entity().defaults()    // reset to default values
+editor().entity().addConsumer(entity -> ...)  // the entity now edited, never null,
+                                // a defaulted one too: entity.exists() tells new from persisted
 ```
 
 Per-attribute behavior on a fresh entity: `editor().value(attr).persist()`
@@ -113,7 +115,8 @@ own logic, and `accept(...)` on it if you persist entities outside an editor
 
 ```java
 tableModel().items().refresh();                       // async in Swing land
-tableModel().items().get();                           // visible items
+tableModel().items().get();                           // all items, filtered out ones included
+tableModel().items().included().get();                // visible items, in table order
 tableModel().selection().items().get();               // selected entities
 tableModel().selection().item().get();                // single selection
 tableModel().selection().present();                     // ObservableState

@@ -132,9 +132,10 @@ instead — component and control builders all accept `.enabled(ObservableState)
 
 **Tempted:** `addPropertyChangeListener`, hand-rolled listener lists.
 
-**Codion:** `Event<T>`, `Value<T>`, `State` are the observer substrate,
-everywhere and synchronously. Expose `Observer<T>`/`ObservableState` from your
-own classes; consumers use `.addListener(Runnable)` / `.addConsumer(Consumer)`.
+**Codion:** `Event`, `Signal<T>`, `Value<T>`, `State` are the observer substrate,
+everywhere and synchronously. Expose `Sensor` (an event's), `Observer<T>` (a
+signal's) or `ObservableState` from your own classes; consumers use
+`.addListener(Runnable)` / `.addConsumer(Consumer)`.
 
 ## 9. SwingWorker / raw threads for background work
 

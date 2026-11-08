@@ -21,7 +21,7 @@ public final class PetEditPanel extends EntityEditPanel {
         create().textField(Pet.NAME);
         create().comboBoxInput(Pet.PET_TYPE_FK, this::createPetTypeEditPanel)
                 .includeAddButton(true);            // combo + add-new button
-        create().temporalFieldInput(Pet.BIRTH_DATE);
+        create().temporalInput(Pet.BIRTH_DATE);
 
         setLayout(gridLayout(2, 2));                // Layouts.gridLayout
 
@@ -39,13 +39,15 @@ public final class PetEditPanel extends EntityEditPanel {
 ```
 
 The `create()` factory covers the attribute types: `textField`, `textArea`,
-`comboBox` (foreign keys), `itemComboBox` (item-list columns — see
-`references/domain.md`), `comboBoxPanel`, `searchField`
-(FK search for large tables), `checkBox`, `temporalField`/`temporalFieldPanel`,
-`spinner` variants, and more — each returns a component builder for further
+`textInput`, `comboBox` (foreign keys), `comboBoxInput` (a combo box with
+add/edit buttons), `itemComboBox` (item-list columns — see
+`references/domain.md`), `searchField` (FK search for large tables) and
+`searchInput` (with add/edit buttons),
+`checkBox`, `temporalField`/`temporalInput`, `integerSpinner` and the other
+spinners, and more — each returns a component builder for further
 configuration. Components are automatically bound to the editor, with
-validation indication and undo. Grep
-`codion/swing/framework-ui/.../EntityEditComponentFactory` or existing edit
+validation indication and undo. Grep `EditorComponents.ComponentFactory`
+(what `create()` returns, in `codion/swing/framework-ui/`) or existing edit
 panels when unsure which method fits an attribute.
 
 Custom (non-attribute) components: build with `Components` builders and link
@@ -132,9 +134,9 @@ public final class PetclinicAppPanel extends EntityApplicationPanel<PetclinicApp
 
     public static void main(String[] args) {
         // FlatLaf validation indication on input components (invalid = tinted)
-        ValidIndicator.IMPLEMENTATION.set("FlatValidIndicator.class.getName()");
+        ValidationIndicator.IMPLEMENTATION.set(FlatValidationIndicator.class.getName());
         ReferentialIntegrityErrorHandling.HANDLING
-                .set(ReferentialIntegrityErrorHandling.DISPLAY_DEPENDENCIES);
+                .set(ReferentialIntegrityErrorHandling.DEPENDENCIES);
         EntityApplication.builder(PetclinicAppModel.class, PetclinicAppPanel.class)
                 .domain(Petclinic.DOMAIN)
                 .startupDialog(false)               // see note below
@@ -154,7 +156,8 @@ menu. `LightOwl` (`is.codion.plugin.flatlaf.intellij.themes.material.LightOwl`)
 is a reasonable default; any theme class works. The FlatLaf
 `ValidationIndicator` line above is also worth its one line: invalid inputs get
 visual indication for free (`ValidationIndicator` is
-`is.codion.swing.common.ui.component.indicator.ValidationIndicator`).
+`is.codion.swing.common.ui.component.indicator.ValidationIndicator`,
+`FlatValidationIndicator` is `is.codion.plugin.flatlaf.indicator.FlatValidationIndicator`).
 User handling: `.defaultUser(user)` pre-fills the login dialog;
 `.user(User.parse("scott:tiger"))` sets the user outright — no login dialog,
 so the application starts with no interaction at all: what you want for dev
