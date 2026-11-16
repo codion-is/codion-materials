@@ -36,7 +36,7 @@ plugins {
 
 dependencies {
     implementation(platform(libs.codion.framework.bom))   // versions via BOM
-    implementation(libs.codion.swing.framework.ui)        // pulls model+domain+db-core
+    implementation(libs.codion.swing.framework.ui)        // pulls model+domain+db
     implementation(libs.codion.plugin.flatlaf.themes)
 
     runtimeOnly(libs.codion.framework.db.local)   // local JDBC connection
@@ -181,7 +181,8 @@ recipe (`codion-tools-generator-ui`, main class
 Resource bundles keyed by class name, `_<locale>` suffixed variants:
 `Chinook$Artist.properties` / `Chinook$Artist_is_IS.properties` for entity
 captions, `MyTablePanel.properties` for panel strings (see chinook).
-Precedence: resource-bundle caption **wins over** `.caption()` in code.
+Precedence: a `.caption()` in code **wins over** the resource-bundle caption,
+so a localized app leaves `.caption()` out and lets the bundle supply it.
 Single-locale apps just use `.caption()` (petclinic).
 
 ## Connection types (client side)

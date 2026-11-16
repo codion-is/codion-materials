@@ -77,12 +77,15 @@ for display strings use `entity.toString()` (the domain formatter) or
 
 ## Pattern 2 — SQL-based, registered in the domain (chinook)
 
-Domain API — a `ReportType<P, R>` constant (P = parameters, R = result):
+Domain API — a `ReportType<P, R>` constant (P = parameters, R = result). A
+JasperReports report takes its parameters as `Map<String, ?>`, so that is the
+`P` to declare — `Map<String, Object>` does not match the report registered
+below and fails to compile:
 
 ```java
 // import static is.codion.framework.domain.report.ReportType.reportType;
 interface Customer {
-    ReportType<Map<String, Object>, byte[]> REPORT = reportType("customer_report");
+    ReportType<Map<String, ?>, byte[]> REPORT = reportType("customer_report");
 }
 ```
 

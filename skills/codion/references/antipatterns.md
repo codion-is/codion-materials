@@ -187,8 +187,9 @@ system properties — never a DI framework.
 
 **Codion:** fine for single-locale apps (petclinic does it). For localized
 apps, resource bundles keyed per class (`Chinook$Artist.properties`,
-`Chinook$Artist_is_IS.properties` — see chinook). Note: when a resource-bundle
-caption exists it *wins over* `.caption()` in code.
+`Chinook$Artist_is_IS.properties` — see chinook). Note: a `.caption()` in code
+*wins over* the resource-bundle caption, so leave it out where the bundle
+supplies the caption.
 
 ## 13. Immediate-write UI assumptions
 
@@ -196,7 +197,7 @@ caption exists it *wins over* `.caption()` in code.
 adding your own "dirty" tracking.
 
 **Codion:** the edit model's `editor()` holds the entity being edited;
-`editor().modified()` and `editor().exists()` are observable states the UI
+`editor().entity().modified()` and `editor().entity().exists()` are observable states the UI
 (buttons, confirmations) already binds to. Insert/update/delete are explicit
 editor/model operations with validation built in — you never track dirtiness
 yourself.

@@ -1,7 +1,7 @@
 # EntityConnection Recipes
 
 Source of truth:
-`codion/framework/db-core/src/main/java/is/codion/framework/db/EntityConnection.java`.
+`codion/framework/db/src/main/java/is/codion/framework/db/EntityConnection.java`.
 The same interface serves local JDBC, RMI and HTTP connections.
 
 Getting a connection: models hand it to you (`tableModel().connection()`,
@@ -39,6 +39,11 @@ all(Genre.TYPE)                          // no WHERE — all rows
 ```
 `and`/`or`/`all` are static methods on
 `is.codion.framework.domain.entity.condition.Condition`.
+
+`in(...)` and `notIn(...)` need at least one value — an empty collection
+throws `IllegalArgumentException`. When the values are computed (selected
+rows, ids from a previous query), check first: nothing to match means no
+query for `in`, and no condition for `notIn`.
 
 ## Selecting
 

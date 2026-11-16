@@ -226,6 +226,16 @@ For rich custom value types (own class, comparator, validation) see `world/`
 - Entity-level: implement/extend `EntityValidator` and attach with
   `.validator(...)` — see chinook's `EmailValidator` (regex per column) and
   world's cross-entity validation (a city must lie within its country).
+- **Make it `Serializable`.** The entity definitions are serialized to a
+  client that fetches them from a server (an RMI client always, an HTTP
+  client unless given its domain), along with what they hold: a validator, a
+  custom `.formatter(...)` function, a `.comparator(...)` or an `.exists(...)`
+  predicate. A class `implements EntityValidator, Serializable` (as chinook's
+  and world's do); a lambda comparator is cast,
+  `(Comparator<Entity> & Serializable) (a, b) -> ...`. It works with a local
+  connection either way, and fails when the app is deployed against a
+  server — the server logs a warning at startup naming what is not
+  serializable.
 
 ## Custom conditions
 
