@@ -37,6 +37,14 @@ Column factories: `integerColumn`, `longColumn`, `stringColumn`,
 `doubleColumn`, `byteArrayColumn`, `shortColumn`, `characterColumn`, and
 generic `TYPE.column("name", SomeType.class)` for enums/custom types.
 
+An attribute which is neither a column nor a foreign key (derived,
+denormalized, or a value the entity only carries) is a `Property`:
+`Property<BigDecimal> TOTAL = TYPE.bigDecimalProperty("total")`, with the same
+set of typed factories (`stringProperty`, `entityProperty`, ...) and generic
+`TYPE.property("name", SomeType.class)`. Only a `Property` can be defined as
+`.derived()`, `.denormalized()` or `.property()`; declare one as a `Column`
+and its definition doesn't compile.
+
 Larger apps split API (public interface, shipped to clients) from
 implementation (an impl class extending `DomainModel` defining the
 `EntityDefinition`s) — see chinook's `Chinook.java` / `ChinookImpl.java`.
@@ -125,16 +133,16 @@ define BOTH the underlying column (as `.column()`) and the FK (as
 Artist.NUMBER_OF_ALBUMS.as()
         .subquery("SELECT COUNT(*) FROM chinook.album WHERE album.artist_id = artist.id")
 
-// computed client-side from other attributes (Attribute, not Column, in the API):
+// computed client-side from other attributes (a Property in the API, not a Column):
 InvoiceLine.TOTAL.as()
         .derived()
         .from(InvoiceLine.QUANTITY, InvoiceLine.UNITPRICE)
         .with(new InvoiceLineTotal())          // a DerivedValue<BigDecimal>
 
-// flattened from a referenced entity (kept in sync client-side):
-Track.ALBUM_ARTIST.as()
+// flattened from a referenced entity (kept in sync client-side), a Property too:
+PlaylistTrack.ARTIST.as()
         .denormalized()
-        .from(Track.ALBUM_FK)
+        .from(PlaylistTrack.ALBUM)              // itself denormalized from TRACK_FK
         .using(Album.ARTIST_FK)
 
 // default value on new entities:

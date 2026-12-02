@@ -181,10 +181,11 @@ demos' report sources (`chinook-domain/src/main/reports/`,
   `serialization-filter-patterns.txt` (`java.awt.Color`,
   `is.codion.plugin.jasperreports.*`, `net.sf.jasperreports.**`).
 - **HTTP/JSON clients**: the client's `EntityObjectMapper` must know the
-  report's return type before requesting —
-  `objectMapper.returnType(Customer.REPORT).set(new TypeReference<>() {})`
-  in a custom `EntityObjectMapperFactory` (see chinook's
-  `ChinookObjectMapperFactory`, and the manual's "HTTP & JSON clients"
+  report's parameter and return types before requesting —
+  `builder.parameter(Customer.REPORT, new TypeReference<>() {}).returnType(Customer.REPORT, new TypeReference<>() {})`
+  in an `EntityObjectMapper.Configurer` (extend `AbstractConfigurer`), provided
+  as a service, `provides is.codion.framework.json.domain.EntityObjectMapper.Configurer with ...`
+  (see chinook's `ChinookObjectMapperConfigurer`, and the manual's "HTTP & JSON clients"
   chapter).
 - Dependencies: `codion-plugin-jasperreports` plus the JasperReports
   artifacts it pulls; the domain module needs them only when it registers
