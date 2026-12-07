@@ -33,9 +33,19 @@ public final class Petclinic extends DomainModel {
 ```
 
 Column factories: `integerColumn`, `longColumn`, `stringColumn`,
-`booleanColumn`, `localDateColumn`, `localDateTimeColumn`, `bigDecimalColumn`,
+`booleanColumn`, `localDateColumn`, `localTimeColumn`, `localDateTimeColumn`,
+`offsetDateTimeColumn`, `instantColumn`, `bigDecimalColumn`,
 `doubleColumn`, `byteArrayColumn`, `shortColumn`, `characterColumn`, and
 generic `TYPE.column("name", SomeType.class)` for enums/custom types.
+
+**Timestamps: the column type decides.** A timestamp without a zone
+(`timestamp`, MySQL/MariaDB `datetime`) is a `localDateTimeColumn`. One
+keeping only the instant (PostgreSQL `timestamptz`, MySQL/MariaDB
+`timestamp`, Oracle `timestamp with local time zone`) is an `instantColumn`.
+One keeping the offset (H2/HSQLDB/Oracle `timestamp with time zone`, SQL
+Server `datetimeoffset`) is an `offsetDateTimeColumn`. The domain generator
+maps them this way, and `DomainTest` fails a mismatch on databases that have
+both kinds, H2 included. See the manual's "Dates, times and time zones".
 
 An attribute which is neither a column nor a foreign key (derived,
 denormalized, or a value the entity only carries) is a `Property`:

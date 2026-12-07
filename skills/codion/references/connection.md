@@ -40,6 +40,14 @@ all(Genre.TYPE)                          // no WHERE — all rows
 `and`/`or`/`all` are static methods on
 `is.codion.framework.domain.entity.condition.Condition`.
 
+In a `like` pattern, `%` and `_` are wildcards and `!` is the escape
+character (`!%`, `!_`, `!!`); a `!` before anything else throws
+`IllegalArgumentException`. Build patterns from user text with
+`ColumnConditions.escape(text)`, which keeps the text as it is
+(`like("%" + escape(text) + "%")`), or `ColumnConditions.pattern(text)`, for
+text as typed with `%` as its only wildcard. Both are static methods on
+`is.codion.framework.domain.entity.condition.ColumnConditions`.
+
 `in(...)` and `notIn(...)` need at least one value — an empty collection
 throws `IllegalArgumentException`. When the values are computed (selected
 rows, ids from a previous query), check first: nothing to match means no

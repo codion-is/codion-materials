@@ -1,7 +1,7 @@
 
 # Manual
 
-<span id="revnumber">version 0.18.96</span>
+<span id="revnumber">version 0.18.97</span>
 
 Table of Contents
 
@@ -13,6 +13,7 @@ Table of Contents
       - [Domain API](#_domain_api)
       - [Domain implementation](#_domain_implementation)
       - [Data type mapping](#_data_type_mapping)
+      - [Dates, times and time zones](#_dates_times_and_time_zones)
       - [Foreign keys](#_foreign_keys)
       - [Attributes](#_attributes)
       - [Columns](#_columns)
@@ -283,56 +284,56 @@ Note
 
 - Avoiding runtime introspection/config injection
 
-Codion’s domain model layer is a declarative, type-safe representation of the underlying database schema, designed to provide expressive CRUD functionality without annotation overhead. At its heart is the [Entity](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/Entity.html) interface — representing a single row of data and its modifiable state, providing access to attribute values via its **get()** and **set()** methods.
+Codion’s domain model layer is a declarative, type-safe representation of the underlying database schema, designed to provide expressive CRUD functionality without annotation overhead. At its heart is the [Entity](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/Entity.html) interface — representing a single row of data and its modifiable state, providing access to attribute values via its **get()** and **set()** methods.
 
 ##### <a href="#_core_framework_classes" class="anchor"></a>Core classes
 
-**[Domain](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/Domain.html)**  
-Specifies a domain model, containing entity definitions, procedures, functions and reports. A Codion domain model is implemented by extending the **[DomainModel](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/DomainModel.html)** class and populating it with entity definitions.
+**[Domain](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/Domain.html)**  
+Specifies a domain model, containing entity definitions, procedures, functions and reports. A Codion domain model is implemented by extending the **[DomainModel](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/DomainModel.html)** class and populating it with entity definitions.
 
-**[DomainType](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/DomainType.html)**  
+**[DomainType](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/DomainType.html)**  
 A unique identifier for a domain model and a factory for **EntityType** instances associated with that domain model.
 
-**[EntityType](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityType.html)**  
+**[EntityType](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityType.html)**  
 A unique identifier for an entity type and a factory for **Attribute** instances associated with that entity type.
 
-**[Attribute](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Attribute.html)**  
+**[Attribute](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Attribute.html)**  
 A typed identifier for a column, foreign key or property, a **Column**, **ForeignKey** or **Property**, allowing for type safe access to the associated value. Attributes are usually wrapped in an interface, serving as a convenient namespace.
 
-<img src="https://codion.is/doc/0.18.96/manual/attribute-diagram.svg" width="399" height="189" alt="attribute diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/attribute-diagram.svg" width="399" height="189" alt="attribute diagram" />
 
-**[Column](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.html)**  
+**[Column](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.html)**  
 An Attribute subclass representing a table column.
 
-**[ForeignKey](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/ForeignKey.html)**  
+**[ForeignKey](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/ForeignKey.html)**  
 An attribute subclass representing a foreign key relationship.
 
-**[Property](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Property.html)**  
+**[Property](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Property.html)**  
 An attribute subclass representing a value the entity holds which its table does not: one it carries along, one derived from other attributes, or one taken from a referenced entity.
 
-**[EntityDefinition](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityDefinition.html)**  
+**[EntityDefinition](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityDefinition.html)**  
 Encapsulates the meta-data required for presenting and persisting an entity.
 
-**[AttributeDefinition](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/AttributeDefinition.html)**  
+**[AttributeDefinition](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/AttributeDefinition.html)**  
 Each **Attribute** has an associated **AttributeDefinition** (or one of its subclasses) which encapsulates the meta-data required for presenting and persisting the associated value.
 
-**[Entity](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/Entity.html)**  
+**[Entity](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/Entity.html)**  
 Represents a row in a table (or query) and maps **Attributes** to their associated values while keeping track of values which have been modified since they were initially set.
 
-<img src="https://codion.is/doc/0.18.96/manual/entity-diagram.svg" width="318" height="145" alt="entity diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/entity-diagram.svg" width="318" height="145" alt="entity diagram" />
 
-**[Entity.Key](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/Entity.Key.html)**  
+**[Entity.Key](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/Entity.Key.html)**  
 Represents a unique key for a given entity.
 
 ##### <a href="#_domain_api" class="anchor"></a>Domain API
 
 To define a domain model API we:
 
-- Create a [DomainType](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/DomainType.html) constant representing the domain.
+- Create a [DomainType](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/DomainType.html) constant representing the domain.
 
-- Use the **DomainType** to create [EntityType](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityType.html) constants for each table, wrapped in a namespace interface.
+- Use the **DomainType** to create [EntityType](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityType.html) constants for each table, wrapped in a namespace interface.
 
-- Use the **EntityTypes** to create [Column](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.html) constants for each column and a [ForeignKey](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/ForeignKey.html) constant for each foreign key.
+- Use the **EntityTypes** to create [Column](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.html) constants for each column and a [ForeignKey](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/ForeignKey.html) constant for each foreign key.
 
 These constants represent the domain API and are used when referring to tables, columns or foreign keys.
 
@@ -400,7 +401,7 @@ The underlying column name is typically used as the **Column** name, but as with
 
 ##### <a href="#_domain_implementation" class="anchor"></a>Domain implementation
 
-The domain model is implemented by extending the [DomainModel](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/DomainModel.html) class and populating it with **EntityDefinitions** based on the domain tables. An **EntityDefinition** consists of **AttributeDefinitions** based on the **Attributes** associated with the entity and the information required to persist and present the entity.
+The domain model is implemented by extending the [DomainModel](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/DomainModel.html) class and populating it with **EntityDefinitions** based on the domain tables. An **EntityDefinition** consists of **AttributeDefinitions** based on the **Attributes** associated with the entity and the information required to persist and present the entity.
 
 The **EntityType** and **Attribute** constants provide **as()** methods returning builders which allow for further configuration (such as nullability and maximum length for values and the caption and primary key generator for the entity definition).
 
@@ -464,7 +465,7 @@ public static class StoreImpl extends DomainModel {
 
 1.  The **DomainType** constant is a required constructor parameter.
 
-[Domain](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/Domain.html) is a [Service Provider Interface (SPI)](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html), and it is recommended to configure the domain implementation class for the [Service Loader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ServiceLoader.html). Without the Service Loader you are restricted to a local JDBC connection, since you must manually provide a domain instance when establishing a connection, instead of just referring to the **DomainType** constant.
+[Domain](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/Domain.html) is a [Service Provider Interface (SPI)](https://docs.oracle.com/javase/tutorial/sound/SPI-intro.html), and it is recommended to configure the domain implementation class for the [Service Loader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ServiceLoader.html). Without the Service Loader you are restricted to a local JDBC connection, since you must manually provide a domain instance when establishing a connection, instead of just referring to the **DomainType** constant.
 
 *src/main/java/module-info.java*
 
@@ -496,7 +497,7 @@ Note
 </tbody>
 </table>
 
-The domain model provides an [Entities](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/Entities.html) instance via [entities()](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/Domain.html#entities()), which contains the entity definitions and serves as a factory for **Entity** and **Entity.Key** instances.
+The domain model provides an [Entities](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/Entities.html) instance via [entities()](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/Domain.html#entities()), which contains the entity definitions and serves as a factory for **Entity** and **Entity.Key** instances.
 
 ``` java
 Domain store = new StoreImpl();
@@ -525,26 +526,94 @@ List<Column<?>> cityPrimaryKeyColumns = cityDefinition.primaryKey().columns();
 
 ##### <a href="#_data_type_mapping" class="anchor"></a>Data type mapping
 
-| Java type          | SQL type                               |
-|--------------------|----------------------------------------|
-| Short              | java.sql.Types.SMALLINT                |
-| Integer            | java.sql.Types.INTEGER                 |
-| Double             | java.sql.Types.DOUBLE                  |
-| Long               | java.sql.Types.BIGINT                  |
-| BigDecimal         | java.sql.Types.DECIMAL                 |
-| LocalDateTime      | java.sql.Types.TIMESTAMP               |
-| LocalDate          | java.sql.Types.DATE                    |
-| LocalTime          | java.sql.Types.TIME                    |
-| OffsetTime         | java.sql.Types.TIME_WITH_TIMEZONE      |
-| OffsetDateTime     | java.sql.Types.TIMESTAMP_WITH_TIMEZONE |
-| java.util.Date     | java.sql.Types.DATE                    |
-| java.sql.Time      | java.sql.Types.TIME                    |
-| java.sql.Date      | java.sql.Types.DATE                    |
-| java.sql.Timestamp | java.sql.Types.TIMESTAMP               |
-| String             | java.sql.Types.VARCHAR                 |
-| Boolean            | java.sql.Types.BOOLEAN                 |
-| Character          | java.sql.Types.CHAR                    |
-| byte\[\]           | java.sql.Types.BLOB                    |
+| Java type          | SQL type                                                            |
+|--------------------|---------------------------------------------------------------------|
+| Short              | java.sql.Types.SMALLINT                                             |
+| Integer            | java.sql.Types.INTEGER                                              |
+| Double             | java.sql.Types.DOUBLE                                               |
+| Long               | java.sql.Types.BIGINT                                               |
+| BigDecimal         | java.sql.Types.DECIMAL                                              |
+| LocalDateTime      | java.sql.Types.TIMESTAMP                                            |
+| LocalDate          | java.sql.Types.DATE                                                 |
+| LocalTime          | java.sql.Types.TIME                                                 |
+| OffsetTime         | java.sql.Types.TIME_WITH_TIMEZONE                                   |
+| OffsetDateTime     | java.sql.Types.TIMESTAMP_WITH_TIMEZONE                              |
+| Instant            | java.sql.Types.TIMESTAMP_WITH_TIMEZONE, as an OffsetDateTime in UTC |
+| java.util.Date     | java.sql.Types.DATE                                                 |
+| java.sql.Time      | java.sql.Types.TIME                                                 |
+| java.sql.Date      | java.sql.Types.DATE                                                 |
+| java.sql.Timestamp | java.sql.Types.TIMESTAMP                                            |
+| String             | java.sql.Types.VARCHAR                                              |
+| Boolean            | java.sql.Types.BOOLEAN                                              |
+| Character          | java.sql.Types.CHAR                                                 |
+| byte\[\]           | java.sql.Types.BLOB                                                 |
+
+##### <a href="#_dates_times_and_time_zones" class="anchor"></a>Dates, times and time zones
+
+Each temporal type means something of its own, the one to use depending on what a value records.
+
+**LocalDate**, **LocalTime** and **LocalDateTime**  
+A reading of a calendar and a clock, in no zone, which Codion never converts, reading, writing, sending or showing it. Right for a birthday, opening hours or the date of a field visit in the field’s own time. Wrong for when something happened across zones: values typed by clients in different zones, or written by a database’s current timestamp in a session’s zone, do not compare.
+
+**Instant**  
+A moment, see [EntityType.instantColumn()](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityType.html#instantColumn(java.lang.String)), read and written as an **OffsetDateTime** in UTC by a converter of its own.
+
+**OffsetDateTime**  
+A moment and the offset it was recorded with, kept as the database returns it. Whether the offset survives depends on the column’s type, see below. Where it does not, an **Instant** is the honest type, and an application wanting the offset keeps it in a column of its own.
+
+A future event in a zone, a meeting next March in Berlin, is a **LocalDateTime** and a column holding the zone’s id, the moment computed when needed, since the zone’s rules may change before then.
+
+###### <a href="#_the_display_zone" class="anchor"></a>The display zone
+
+Everything shown, a table cell, a field, a filter, a copy or an export, shows an **OffsetDateTime** or an **Instant** in one zone, the JVM’s. An **OffsetDateTime** whose date time pattern shows an offset, `X`, `x`, `O` or `Z`, is shown in its own offset instead, what the clock said where it was recorded.
+
+A value typed without an offset is a date and time in the display zone:
+
+- an edit keeps the offset of the value being edited, which the field can not show, only its instant changing
+
+- a time the zone skips, 02:30 on the day clocks go from 02:00 to 03:00, is refused
+
+- a time in the hour the zone repeats is the earlier of the two, unless the value being edited is in such an hour, the second then reading back as itself
+
+A condition compares a value as it is displayed: with a pattern to the minute a value matches the minute shown, and with a pattern showing the date alone the display zone’s day, 23 or 25 hours on the days of a change.
+
+###### <a href="#_what_each_database_keeps" class="anchor"></a>What each database keeps
+
+| Database   | Without a zone | With a zone                                  | An OffsetDateTime read back                    |
+|------------|----------------|----------------------------------------------|------------------------------------------------|
+| H2, HSQLDB | timestamp      | timestamp with time zone                     | as written                                     |
+| Oracle     | timestamp      | timestamp with time zone                     | as written                                     |
+| Oracle     |                | timestamp with local time zone               | the instant, in the session’s zone             |
+| SQL Server | datetime2      | datetimeoffset                               | as written                                     |
+| PostgreSQL | timestamp      | timestamptz                                  | the instant, in UTC                            |
+| MySQL      | datetime       | timestamp                                    | the instant, in UTC                            |
+| MariaDB    | datetime       | timestamp                                    | the instant, in the zone of the JVM reading it |
+| Derby, Db2 | timestamp      | none, a timestamp holding the instant in UTC | the instant, in UTC                            |
+| SQLite     | text           | text                                         | the instant, in UTC, see below                 |
+
+The domain generator maps a type holding the instant alone to an **Instant**, one keeping the offset to an **OffsetDateTime** and one without a zone to a **LocalDateTime**. [DomainTest](https://codion.is/doc/0.18.97/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.html) fails a column of the wrong kind, an **OffsetDateTime** or an **Instant** of a type without a zone and a **LocalDateTime** of a type with one, on a database with types of both kinds, a column which passes its tests in one zone and is wrong across zones.
+
+Optimistic locking and **DomainTest** compare an **OffsetDateTime** by its instant, a database keeping the instant alone returning it in an offset of its own.
+
+###### <a href="#_the_databases_current_timestamp" class="anchor"></a>The database’s current timestamp
+
+A database’s current timestamp, `current_timestamp` or its own function, into a column without a zone records the wall clock of:
+
+| Whose                                                                          | Databases                                                  |
+|--------------------------------------------------------------------------------|------------------------------------------------------------|
+| The session’s zone, which the driver takes from the JVM opening the connection | H2, HSQLDB, Derby, PostgreSQL, Oracle                      |
+| The database server’s                                                          | SQL Server, Db2                                            |
+| UTC                                                                            | MySQL and MariaDB in the session Codion gives them, SQLite |
+
+So through a server a column defaulting to the current timestamp records the server JVM’s wall clock on five databases, and through a local connection each client’s own, the values then not comparing. Into a column with a zone the instant is right on every database.
+
+###### <a href="#_mysql_and_mariadb" class="anchor"></a>MySQL and MariaDB
+
+With their drivers' defaults, an **OffsetDateTime** is sent as the writing JVM’s wall clock and read in the reading JVM’s zone, hours off across zones and an hour off in the hour a zone repeats. Their modules therefore add a session in UTC to the URL, `connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true`, MariaDB’s preceded by `preserveInstants=true`, unless the URL names a zone setting. On a server in another zone a `timestamp` read as a **LocalDateTime** then reads UTC’s wall clock, values written before shifted by the server’s offset, and `now()` into a `datetime` writes UTC’s wall clock. Naming a zone setting in the URL, `connectionTimeZone=LOCAL` for example, keeps the driver’s defaults.
+
+###### <a href="#_sqlite" class="anchor"></a>SQLite
+
+SQLite stores a date and time as text and compares it as text, which orders as the instants do within one offset only. An **OffsetDateTime** is therefore written in UTC, its offset lost, as on PostgreSQL. `SQLiteDatabaseFactory.KEEP_OFFSETS` keeps it, for a database mirroring one which keeps it, conditions and ordering then right within one offset only, and a zone with daylight saving writes two: in the hour after New York’s autumn change `01:15 -05:00` orders before `01:30 -04:00`, though 45 minutes later.
 
 ##### <a href="#_foreign_keys" class="anchor"></a>Foreign keys
 
@@ -584,11 +653,11 @@ A composite foreign key with some of its columns null, which databases accept wi
 
 A column may be part of more than one foreign key: a count on a line, say, referencing the line by its visit and line number, and the visit by the visit column alone. Setting a foreign key sets its columns, and setting it to null clears them, so two foreign keys setting one column overwrite and clear it for each other.
 
-A column shared by foreign keys must therefore be read-only in all of them but one at most, marked via [ForeignKeyDefinition.Builder.readOnly(Column)](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/ForeignKeyDefinition.Builder.html#readOnly(is.codion.framework.domain.entity.attribute.Column)), the entity definition failing to build otherwise. The foreign key the column belongs with sets it, the visit’s in the example, the others reading it, or none does, the column then being set on its own.
+A column shared by foreign keys must therefore be read-only in all of them but one at most, marked via [ForeignKeyDefinition.Builder.readOnly(Column)](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/ForeignKeyDefinition.Builder.html#readOnly(is.codion.framework.domain.entity.attribute.Column)), the entity definition failing to build otherwise. The foreign key the column belongs with sets it, the visit’s in the example, the others reading it, or none does, the column then being set on its own.
 
 ##### <a href="#_attributes" class="anchor"></a>Attributes
 
-For the framework to know how to present and persist values, **Attributes** need further configuration. Each attribute is represented by the [AttributeDefinition](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/AttributeDefinition.html) class or one of its subclasses, which encapsulates the required metadata.
+For the framework to know how to present and persist values, **Attributes** need further configuration. Each attribute is represented by the [AttributeDefinition](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/AttributeDefinition.html) class or one of its subclasses, which encapsulates the required metadata.
 
 The **Column**, **ForeignKey** and **Property** classes provide methods for creating **AttributeDefinition.Builder** instances, which can be used to configure the attributes.
 
@@ -617,7 +686,7 @@ Country.CAPITAL_POPULATION.as()
 
 ###### <a href="#_derived" class="anchor"></a>Derived
 
-A derived attribute is used to represent a value which is derived from one or more attributes in the same entity. The value of a derived attribute is provided via a [DerivedValue](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/DerivedValue.html) implementation as shown below.
+A derived attribute is used to represent a value which is derived from one or more attributes in the same entity. The value of a derived attribute is provided via a [DerivedValue](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/DerivedValue.html) implementation as shown below.
 
 A derived attribute can serve as a source attribute for another derived attribute, but an exception is thrown during enitity definition if a cycle is detected.
 
@@ -705,8 +774,6 @@ It is recommended that entities have a primary key defined, that is, one or more
 
 The primary key defined in the domain model does not have to correspond to an actual table primary (or unique) key, although that is of course preferable.
 
-If no primary key columns are specified, **equals()** will not work (since it is based on the primary key). You can still use the **Entity.equalValues()** method to check if all values are equal in two entities without primary keys.
-
 ``` java
 Country.CODE.as()
         .primaryKey()
@@ -726,6 +793,12 @@ CountryLanguage.LANGUAGE.as()
         .caption("Language")
         .updatable(true),
 ```
+
+A primary key column which may hold null, as a view’s outer join may leave it, must be declared **nullable(true)**, otherwise an entity holding null there has no primary key, equals no other entity and is taken for a new one.
+
+An entity which is only viewed, one based on a view without a reliable key for example, can do without a primary key. If no primary key columns are specified, the [primary key](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/Entity.html#primaryKey()) is a pseudo key of all the column values, so two entities are equal when they hold the same column values, arrays compared by their contents. A row selected again equals the one selected before as long as its values haven’t changed, so a table keeps its selection across a refresh, although rows identical in every column can’t be told apart. The World demo’s grouped **Continent** entity, see [Group by](#_group_by), has no primary key. An entity which is a master in a master-detail relationship, referenced by a foreign key or edited needs a primary key.
+
+The [Entity.valuesEqual()](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/Entity.html#valuesEqual(is.codion.framework.domain.entity.Entity)) method checks whether two entities hold equal values for every attribute, with or without a primary key.
 
 ###### <a href="#_subquery" class="anchor"></a>Subquery
 
@@ -918,7 +991,7 @@ connection.select(Select.where(Continent.NAME.equalTo("Europe")).build());
 connection.select(Select.having(Continent.POPULATION.greaterThan(100_000_000L)).build());
 ```
 
-**In the model layer ([EntityConditions](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityConditions.html)):**
+**In the model layer ([EntityConditions](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityConditions.html)):**
 
 The framework model layer automatically handles aggregate columns - conditions on aggregate columns are automatically placed in the HAVING clause without explicit configuration:
 
@@ -949,7 +1022,7 @@ This automatic HAVING clause handling makes grouped entities seamless to use in 
 
 - Type-safe access to aggregate columns is important
 
-**Use custom queries ([EntitySelectQuery](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/query/EntitySelectQuery.html)) when:**
+**Use custom queries ([EntitySelectQuery](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/query/EntitySelectQuery.html)) when:**
 
 - Aggregating across complex joins of multiple tables
 
@@ -971,7 +1044,7 @@ This automatic HAVING clause handling makes grouped entities seamless to use in 
 
 Column templates provide a way to define reusable column configurations that can be applied across multiple entities. This eliminates repetition and ensures consistency for common patterns like audit columns, required searchable fields, or domain-specific column types.
 
-Templates are defined using the [ColumnTemplate](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/ColumnTemplate.html) functional interface.
+Templates are defined using the [ColumnTemplate](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/ColumnTemplate.html) functional interface.
 
 ``` java
 private static final ColumnTemplate<Long> IDENTITY_KEY =
@@ -1001,7 +1074,7 @@ The templates above demonstrate common patterns:
 
 - `INSERT_TIME` and `INSERT_USER` - Audit columns that track when and by whom records were created, using shared resource bundle keys for consistent captions across entities
 
-Templates are applied using the [Column.as(ColumnTemplate)](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.html#as(is.codion.framework.domain.entity.attribute.ColumnTemplate)) method:
+Templates are applied using the [Column.as(ColumnTemplate)](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.html#as(is.codion.framework.domain.entity.attribute.ColumnTemplate)) method:
 
 ``` java
 Album.TITLE.as(REQUIRED_SEARCHABLE)
@@ -1147,7 +1220,7 @@ These templates demonstrate how column templates can:
 
 <a href="#_property_templates" class="anchor"></a>Property templates
 
-Properties, transient, derived and denormalized ones, are templated the same way through the [PropertyTemplate](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/PropertyTemplate.html) functional interface, applied via [Property.as(PropertyTemplate)](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Property.html#as(is.codion.framework.domain.entity.attribute.PropertyTemplate)). The same production domain derives the latitude and longitude of a point column, the template taking the column it derives from:
+Properties, transient, derived and denormalized ones, are templated the same way through the [PropertyTemplate](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/PropertyTemplate.html) functional interface, applied via [Property.as(PropertyTemplate)](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Property.html#as(is.codion.framework.domain.entity.attribute.PropertyTemplate)). The same production domain derives the latitude and longitude of a point column, the template taking the column it derives from:
 
 ``` java
 public static PropertyTemplate<Double> latitude(Attribute<Point> coordinates) {
@@ -1174,7 +1247,7 @@ Location.LONGITUDE.as(longitude(Location.COORDINATES))
 
 ##### <a href="#_domain" class="anchor"></a>Domain
 
-Each entity is defined by creating a [EntityDefinition.Builder](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityDefinition.Builder.html) instance via [EntityType.as()](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityType.html#as()) and adding the resulting definition to the domain model, via the [add(EntityDefinition)](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/DomainModel.html#add(is.codion.framework.domain.entity.EntityDefinition…​)) method in the [DomainModel](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/DomainModel.html) class. The framework assumes the **entityType** name is the underlying table name, but the table name can be specified via the [EntityDefinition.Builder.table(String)](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityDefinition.Builder.html#table(java.lang.String)) method.
+Each entity is defined by creating a [EntityDefinition.Builder](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityDefinition.Builder.html) instance via [EntityType.as()](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityType.html#as()) and adding the resulting definition to the domain model, via the [add(EntityDefinition)](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/DomainModel.html#add(is.codion.framework.domain.entity.EntityDefinition…​)) method in the [DomainModel](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/DomainModel.html) class. The framework assumes the **entityType** name is the underlying table name, but the table name can be specified via the [EntityDefinition.Builder.table(String)](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityDefinition.Builder.html#table(java.lang.String)) method.
 
 ``` java
 EntityDefinition city() {
@@ -1222,17 +1295,17 @@ EntityDefinition city() {
 
 ###### <a href="#_examples_2" class="anchor"></a>Examples
 
-- [World domain model](https://codion.is/doc/0.18.96/tutorials/world/world.html#_domain_model)
+- [World domain model](https://codion.is/doc/0.18.97/tutorials/world/world.html#_domain_model)
 
-- [Employees domain model](https://codion.is/doc/0.18.96/tutorials/employees/employees.html#_domain_model)
+- [Employees domain model](https://codion.is/doc/0.18.97/tutorials/employees/employees.html#_domain_model)
 
-- [Chinook domain model](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_domain_model)
+- [Chinook domain model](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_domain_model)
 
-- [Petstore domain model](https://codion.is/doc/0.18.96/tutorials/petstore/petstore.html#_domain_model)
+- [Petstore domain model](https://codion.is/doc/0.18.97/tutorials/petstore/petstore.html#_domain_model)
 
 ##### <a href="#_generator" class="anchor"></a>Generator
 
-The framework provides implementations for most commonly used primary key generation strategies, identity column, sequence (with or without trigger) and auto-increment columns. The [Generator](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.Generator.html) class serves as a factory for [Generator](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.Generator.html) implementations. Static imports are assumed in the below examples.
+The framework provides implementations for most commonly used primary key generation strategies, identity column, sequence (with or without trigger) and auto-increment columns. The [Generator](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.Generator.html) class serves as a factory for [Generator](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.Generator.html) implementations. Static imports are assumed in the below examples.
 
 ###### <a href="#_identity" class="anchor"></a>Identity
 
@@ -1334,7 +1407,7 @@ Warning
 
 ###### <a href="#_custom" class="anchor"></a>Custom
 
-You can provide a custom key generator strategy by implementing a [Generator](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.Generator.html).
+You can provide a custom key generator strategy by implementing a [Generator](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.Generator.html).
 
 ``` java
 private static final class UUIDGenerator implements Generator<String> {
@@ -1348,9 +1421,9 @@ private static final class UUIDGenerator implements Generator<String> {
 
 ##### <a href="#_entityformatter" class="anchor"></a>EntityFormatter
 
-The [EntityFormatter](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityFormatter.html) class provides a builder for a **Function\<Entity, String\>** instance, which is then used to provide the **toString()** implementations for entities. This value is used wherever entities are displayed, for example in a ComboBox or as foreign key values in table views.
+The [EntityFormatter](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityFormatter.html) class provides a builder for a **Function\<Entity, String\>** instance, which is then used to provide the **toString()** implementations for entities. This value is used wherever entities are displayed, for example in a ComboBox or as foreign key values in table views.
 
-**Entity.toString()** values are cached by default and invalidated each time an attribute value changes. This caching can be turned off via [EntityDefinition.Builder.cacheToString(boolean)](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityDefinition.Builder.html#cacheToString(boolean))
+**Entity.toString()** values are cached by default and invalidated each time an attribute value changes. This caching can be turned off via [EntityDefinition.Builder.cacheToString(boolean)](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityDefinition.Builder.html#cacheToString(boolean))
 
 ``` java
 return Address.TYPE.as()
@@ -1412,7 +1485,7 @@ private static final class CustomerFormatter implements Function<Entity, String>
 
 ##### <a href="#_validation" class="anchor"></a>Validation
 
-Custom validation of Entities is performed by implementing a [EntityValidator](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityValidator.html) or by adding a validator to an attribute via [ValueAttributeDefinition.Builder.validator(AttributeValidator)](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/ValueAttributeDefinition.Builder.html#validator(is.codion.framework.domain.entity.attribute.AttributeValidator)).
+Custom validation of Entities is performed by implementing a [EntityValidator](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityValidator.html) or by adding a validator to an attribute via [ValueAttributeDefinition.Builder.validator(AttributeValidator)](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/ValueAttributeDefinition.Builder.html#validator(is.codion.framework.domain.entity.attribute.AttributeValidator)).
 
 The **EntityValidator** interface provides range, string length and null validation and can be extended to provide further validations.
 
@@ -1496,11 +1569,11 @@ final class LocationValidator implements AttributeValidator<Location> {
 
 ##### <a href="#_examples_3" class="anchor"></a>Examples
 
-- [Employees domain model](https://codion.is/doc/0.18.96/tutorials/employees/employees.html#_domain)
+- [Employees domain model](https://codion.is/doc/0.18.97/tutorials/employees/employees.html#_domain)
 
-- [Chinook domain model](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_chinook_tutorial)
+- [Chinook domain model](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_chinook_tutorial)
 
-- [Petstore domain model](https://codion.is/doc/0.18.96/tutorials/petstore/petstore.html#_domain_model)
+- [Petstore domain model](https://codion.is/doc/0.18.97/tutorials/petstore/petstore.html#_domain_model)
 
 ##### <a href="#_custom_data_types" class="anchor"></a>Custom data types
 
@@ -1533,7 +1606,7 @@ Note
 </tbody>
 </table>
 
-When defining a column using a custom data type you must provide a [Converter](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.Converter.html) implementation while specifying the underlying column type.
+When defining a column using a custom data type you must provide a [Converter](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/Column.Converter.html) implementation while specifying the underlying column type.
 
 ``` java
                   City.LOCATION.as()
@@ -1587,7 +1660,7 @@ private static final class LocationConverter implements Converter<Location, Stri
 }
 ```
 
-When using the HTTP connection in an application using a custom data type, you must implement an [EntityObjectMapper.Configurer](https://codion.is/doc/0.18.96/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.Configurer.html), adding a serializer and deserializer for the custom types to the [EntityObjectMapper.Builder](https://codion.is/doc/0.18.96/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.Builder.html) it configures, that of every [EntityObjectMapper](https://codion.is/doc/0.18.96/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.html) built for the domain.
+When using the HTTP connection in an application using a custom data type, you must implement an [EntityObjectMapper.Configurer](https://codion.is/doc/0.18.97/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.Configurer.html), adding a serializer and deserializer for the custom types to the [EntityObjectMapper.Builder](https://codion.is/doc/0.18.97/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.Builder.html) it configures, that of every [EntityObjectMapper](https://codion.is/doc/0.18.97/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.html) built for the domain.
 
 ``` java
 public final class WorldObjectMapperConfigurer extends EntityObjectMapper.AbstractConfigurer {
@@ -1647,11 +1720,11 @@ This **EntityObjectMapper.Configurer** must be exposed to the ServiceLoader.
           with is.codion.demos.world.domain.WorldObjectMapperConfigurer;
 ```
 
-See [World domain model](https://codion.is/doc/0.18.96/tutorials/world/world.html#_domain_model)
+See [World domain model](https://codion.is/doc/0.18.97/tutorials/world/world.html#_domain_model)
 
 ##### <a href="#_custom_select_queries" class="anchor"></a>Custom select queries
 
-When an entity’s data cannot be adequately represented by a single table, you may need to customize the SELECT query used to populate entities. The [EntitySelectQuery](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/query/EntitySelectQuery.html) class provides this capability through its builder API.
+When an entity’s data cannot be adequately represented by a single table, you may need to customize the SELECT query used to populate entities. The [EntitySelectQuery](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/query/EntitySelectQuery.html) class provides this capability through its builder API.
 
 <table>
 <colgroup>
@@ -2172,19 +2245,19 @@ cats.forEach(System.out::println);
 
 ###### <a href="#_introduction" class="anchor"></a>Introduction
 
-To unit test the CRUD operations on the domain model extend [DomainTest](https://codion.is/doc/0.18.96/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.html).
+To unit test the CRUD operations on the domain model extend [DomainTest](https://codion.is/doc/0.18.97/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.html).
 
 The unit tests are run within a single transaction which is rolled back after the test finishes, so these tests are pretty much guaranteed to leave no junk data behind.
 
 ###### <a href="#_domaintest" class="anchor"></a>DomainTest
 
-The DomainTest uses a default [EntityFactory](https://codion.is/doc/0.18.96/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.EntityFactory.html) implementation which provides test entities with randomly created values, based on the value constraints set in the domain model. To control the values, extend [AbstractEntityFactory](https://codion.is/doc/0.18.96/api/is.codion.framework.domain.test/is/codion/framework/domain/test/AbstractEntityFactory.html) and pass it to the DomainTest constructor, overriding the required methods.
+The DomainTest uses a default [EntityFactory](https://codion.is/doc/0.18.97/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.EntityFactory.html) implementation which provides test entities with randomly created values, based on the value constraints set in the domain model. To control the values, extend [AbstractEntityFactory](https://codion.is/doc/0.18.97/api/is.codion.framework.domain.test/is/codion/framework/domain/test/AbstractEntityFactory.html) and pass it to the DomainTest constructor, overriding the required methods.
 
-- [entity(ForeignKey)](https://codion.is/doc/0.18.96/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.EntityFactory.html#entity(is.codion.framework.domain.entity.attribute.ForeignKey)) should return an entity instance for the given foreign key to use for a foreign key reference required for inserting the entity being tested.
+- [entity(ForeignKey)](https://codion.is/doc/0.18.97/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.EntityFactory.html#entity(is.codion.framework.domain.entity.attribute.ForeignKey)) should return an entity instance for the given foreign key to use for a foreign key reference required for inserting the entity being tested.
 
-- [entity(EntityType)](https://codion.is/doc/0.18.96/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.EntityFactory.html#entity(is.codion.framework.domain.entity.EntityType)) should return an entity to use as basis for the unit test, that is, the entity that should be inserted, selected, updated and finally deleted.
+- [entity(EntityType)](https://codion.is/doc/0.18.97/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.EntityFactory.html#entity(is.codion.framework.domain.entity.EntityType)) should return an entity to use as basis for the unit test, that is, the entity that should be inserted, selected, updated and finally deleted.
 
-- [modify(Entity)](https://codion.is/doc/0.18.96/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.EntityFactory.html#modify(is.codion.framework.domain.entity.Entity)) should simply leave the entity in a modified state so that it can be used for update test, since the database layer throws an exception if an unmodified entity is updated. If **modify** returns an unmodified entity, the update test is skipped.
+- [modify(Entity)](https://codion.is/doc/0.18.97/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.EntityFactory.html#modify(is.codion.framework.domain.entity.Entity)) should simply leave the entity in a modified state so that it can be used for update test, since the database layer throws an exception if an unmodified entity is updated. If **modify** returns an unmodified entity, the update test is skipped.
 
 To run the full CRUD test for a domain entity you need to call the **test(EntityType entityType)** method with the entity type as parameter. You can either create a single **testDomain()** method and call the **test** method in turn for each entityType or create a **entityName** method for each domain entity, as we do in the example below.
 
@@ -2284,11 +2357,11 @@ public class StoreTest extends DomainTest {
 
 ###### <a href="#_examples_4" class="anchor"></a>Examples
 
-- [Employees domain model test](https://codion.is/doc/0.18.96/tutorials/employees/employees.html#_domain_unit_test)
+- [Employees domain model test](https://codion.is/doc/0.18.97/tutorials/employees/employees.html#_domain_unit_test)
 
-- [Chinook domain model test](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_domain_unit_test)
+- [Chinook domain model test](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_domain_unit_test)
 
-- [Petstore domain model test](https://codion.is/doc/0.18.96/tutorials/petstore/petstore.html#_domain_unit_test)
+- [Petstore domain model test](https://codion.is/doc/0.18.97/tutorials/petstore/petstore.html#_domain_unit_test)
 
 #### <a href="#_procedures_functions" class="anchor"></a>1.1.2. Procedures & Functions
 
@@ -2309,25 +2382,25 @@ Note
 
 ##### <a href="#_overview" class="anchor"></a>Overview
 
-Codion’s procedure and function support provides a type-safe abstraction for executing database operations that go beyond simple CRUD. While you can implement procedures and functions by directly calling database stored procedures, Codion encourages implementing business logic in Java using the [EntityConnection](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html) API.
+Codion’s procedure and function support provides a type-safe abstraction for executing database operations that go beyond simple CRUD. While you can implement procedures and functions by directly calling database stored procedures, Codion encourages implementing business logic in Java using the [EntityConnection](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html) API.
 
-**[ProcedureType](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/operation/ProcedureType.html)**  
+**[ProcedureType](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/operation/ProcedureType.html)**  
 A typed identifier for a procedure that performs an operation without returning a value.
 
-**[DatabaseProcedure](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/operation/DatabaseProcedure.html)**  
+**[DatabaseProcedure](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/operation/DatabaseProcedure.html)**  
 The implementation interface for procedures, taking a connection and optional argument.
 
-**[FunctionType](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/operation/FunctionType.html)**  
+**[FunctionType](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/operation/FunctionType.html)**  
 A typed identifier for a function that performs an operation and returns a result.
 
-**[DatabaseFunction](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/operation/DatabaseFunction.html)**  
+**[DatabaseFunction](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/operation/DatabaseFunction.html)**  
 The implementation interface for functions, taking a connection and optional argument, returning a result.
 
 Both procedures and functions are:
 
 - Registered with the domain model
 
-- Executed via [EntityConnection](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html)
+- Executed via [EntityConnection](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html)
 
 - Type-safe with compile-time checking
 
@@ -2524,7 +2597,7 @@ private static final class CreateRandomPlaylist implements DatabaseFunction<Enti
 
 ##### <a href="#_usage" class="anchor"></a>Usage
 
-Procedures and functions are executed via [EntityConnection.execute()](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#execute(is.codion.framework.domain.operation.FunctionType,P)). The connection is passed to the implementation, which can use it for database operations.
+Procedures and functions are executed via [EntityConnection.execute()](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#execute(is.codion.framework.domain.operation.FunctionType,P)). The connection is passed to the implementation, which can use it for database operations.
 
 ###### <a href="#_executing_a_function" class="anchor"></a>Executing a Function
 
@@ -2566,7 +2639,7 @@ private static Collection<Entity> updateTotals(Collection<Entity> invoiceLines, 
 
 ###### <a href="#_transactional_execution" class="anchor"></a>Transactional Execution
 
-Use [EntityConnection.transaction()](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#transaction(is.codion.framework.db.EntityConnection,is.codion.framework.db.EntityConnection.TransactionalResult)) to execute procedures or functions, when multiple operations must succeed or fail together:
+Use [EntityConnection.transaction()](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#transaction(is.codion.framework.db.EntityConnection,is.codion.framework.db.EntityConnection.TransactionalResult)) to execute procedures or functions, when multiple operations must succeed or fail together:
 
 ``` java
 public Entity createRandomPlaylist(RandomPlaylistParameters parameters) {
@@ -2578,7 +2651,7 @@ public Entity createRandomPlaylist(RandomPlaylistParameters parameters) {
 
 ##### <a href="#_httpjson_serialization" class="anchor"></a>HTTP/JSON Serialization
 
-When using HTTP-based connections with JSON serialization enabled (via [HttpEntityConnection](https://codion.is/doc/0.18.96/api/is.codion.framework.db.http/is/codion/framework/db/http/HttpEntityConnection.html)), procedures and functions are executed by serializing arguments and return values as JSON. This requires registering the argument and return types with the [EntityObjectMapper.Builder](https://codion.is/doc/0.18.96/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.Builder.html).
+When using HTTP-based connections with JSON serialization enabled (via [HttpEntityConnection](https://codion.is/doc/0.18.97/api/is.codion.framework.db.http/is/codion/framework/db/http/HttpEntityConnection.html)), procedures and functions are executed by serializing arguments and return values as JSON. This requires registering the argument and return types with the [EntityObjectMapper.Builder](https://codion.is/doc/0.18.97/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.Builder.html).
 
 ###### <a href="#_why_type_registration_is_needed" class="anchor"></a>Why Type Registration is Needed
 
@@ -2588,7 +2661,7 @@ A function called over a JSON connection therefore requires a registered return 
 
 ###### <a href="#_entityobjectmapperconfigurer" class="anchor"></a>EntityObjectMapper.Configurer
 
-Create an [EntityObjectMapper.Configurer](https://codion.is/doc/0.18.96/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.Configurer.html) implementation, registering your procedure and function types with the builder it configures, that of every mapper built for the domain:
+Create an [EntityObjectMapper.Configurer](https://codion.is/doc/0.18.97/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.Configurer.html) implementation, registering your procedure and function types with the builder it configures, that of every mapper built for the domain:
 
 ``` java
 public final class ChinookObjectMapperConfigurer extends EntityObjectMapper.AbstractConfigurer {
@@ -2666,14 +2739,14 @@ Note
 
 Conditions in Codion are composable, strongly-typed query filters used to construct WHERE or HAVING clauses for select, update, and count operations. They are typically created via domain attributes (like Column or ForeignKey), and can be freely combined using logical operators like `AND` and `OR`.
 
-The [Chinook domain model](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_domain_model) is used in the examples below.
+The [Chinook domain model](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_domain_model) is used in the examples below.
 
 ##### <a href="#_condition" class="anchor"></a>Condition
 
-**[Condition](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/condition/Condition.html)**  
+**[Condition](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/condition/Condition.html)**  
 Represents a query condition and contains factory methods for creating `Condition` instances.
 
-**[ColumnCondition](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/condition/ColumnCondition.html)**  
+**[ColumnCondition](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/condition/ColumnCondition.html)**  
 Represents a column based `Condition`.
 
 <table>
@@ -2731,7 +2804,7 @@ Note
 </tbody>
 </table>
 
-**[CustomCondition](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/condition/CustomCondition.html)**  
+**[CustomCondition](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/condition/CustomCondition.html)**  
 A CustomCondition can be used when your logic can’t be expressed through column-based or foreign-key-based conditions — for example, when writing native SQL fragments or using DB-specific syntax.
 
 ``` java
@@ -2746,7 +2819,7 @@ List<Entity> tracks =
         connection.select(noneClassical);
 ```
 
-**[Condition.Combination](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/condition/Condition.Combination.html)**  
+**[Condition.Combination](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/condition/Condition.Combination.html)**  
 Allows you to combine multiple conditions using logical `AND` / `OR` operators. Conditions can be nested to build expressive and complex query logic.
 
 ``` java
@@ -2761,15 +2834,15 @@ List<Entity> albums =
 
 The `EntityConnection.Select`, `EntityConnection.Update`, and `EntityConnection.Count` classes each provide a `.where(Condition)` factory method returning a builder object for further configuration.
 
-[Select.where](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Select.html#where(is.codion.framework.domain.entity.condition.Condition)) returns a [Select.Builder](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Select.Builder.html).
+[Select.where](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Select.html#where(is.codion.framework.domain.entity.condition.Condition)) returns a [Select.Builder](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Select.Builder.html).
 
-[Update.where](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Update.html#where(is.codion.framework.domain.entity.condition.Condition)) returns a [Update.Builder](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Update.Builder.html).
+[Update.where](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Update.html#where(is.codion.framework.domain.entity.condition.Condition)) returns a [Update.Builder](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Update.Builder.html).
 
-[Count.where](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Count.html#where(is.codion.framework.domain.entity.condition.Condition)) returns a [Count.Builder](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Count.Builder.html)
+[Count.where](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Count.html#where(is.codion.framework.domain.entity.condition.Condition)) returns a [Count.Builder](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Count.Builder.html)
 
 ###### <a href="#_select" class="anchor"></a>Select
 
-**[EntityConnection.Select](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Select.html)**  
+**[EntityConnection.Select](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Select.html)**  
 Represents a `WHERE` condition as well as extended configuration specifically for selecting, such as **orderBy**, **limit**, **offset** and **referenceDepth**.
 
 ``` java
@@ -2780,7 +2853,7 @@ List<Entity> albums =
 
 ###### <a href="#_update" class="anchor"></a>Update
 
-**[EntityConnection.Update](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Update.html)**  
+**[EntityConnection.Update](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Update.html)**  
 Represents a `WHERE` condition as well as the columns and values for updating one or more entities.
 
 ``` java
@@ -2791,7 +2864,7 @@ int updateCount =
 
 ###### <a href="#_count" class="anchor"></a>Count
 
-**[EntityConnection.Count](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Count.html)**  
+**[EntityConnection.Count](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.Count.html)**  
 Represents the `WHERE` and `HAVING` conditions for counting records, built like a `Select`.
 
 ``` java
@@ -2800,17 +2873,17 @@ int count = connection.count(Count.where(Album.COVER.isNotNull()));
 
 #### <a href="#_entityconnection" class="anchor"></a>1.1.4. EntityConnection
 
-Codion’s [EntityConnection](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html) is the primary interface for executing database operations — including querying, modifying, transaction control, calling procedures and functions and filling reports. It exposes a small, explicit API for working with Entity instances and makes no assumptions about your database engine or schema design.
+Codion’s [EntityConnection](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html) is the primary interface for executing database operations — including querying, modifying, transaction control, calling procedures and functions and filling reports. It exposes a small, explicit API for working with Entity instances and makes no assumptions about your database engine or schema design.
 
 Codion’s database layer is intentionally minimal. It does not perform SQL joins, nor does it rely on DB-specific features — except where needed for primary key generation via [Generator](#_generator) strategies.
 
 Instead, it gives you predictable, queryable access to individual Entity objects and their associated foreign keys — controlled through a feature called reference depth.
 
-The [Chinook domain model](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_domain_model) is used in the examples below.
+The [Chinook domain model](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_domain_model) is used in the examples below.
 
 ##### <a href="#_entity_connection_selecting" class="anchor"></a>Selecting
 
-By default, when you select a row using [EntityConnection](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html) you receive an Entity instance along with a single level of foreign key references, that is a so-called reference depth of one. This means that selecting a track you get all the entities referenced via foreign keys as well.
+By default, when you select a row using [EntityConnection](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html) you receive an Entity instance along with a single level of foreign key references, that is a so-called reference depth of one. This means that selecting a track you get all the entities referenced via foreign keys as well.
 
 The reference depth can be configured on a foreign key basis when defining entities.
 
@@ -2824,13 +2897,13 @@ A negative reference depth means no limit with the whole dependency graph fetche
 codion.db.limitReferenceDepth=false
 ```
 
-or the [LocalEntityConnection.LIMIT_REFERENCE_DEPTH](https://codion.is/doc/0.18.96/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html#LIMIT_REFERENCE_DEPTH) configuration value:
+or the [LocalEntityConnection.LIMIT_REFERENCE_DEPTH](https://codion.is/doc/0.18.97/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html#LIMIT_REFERENCE_DEPTH) configuration value:
 
 ``` java
 LocalEntityConnection.LIMIT_REFERENCE_DEPTH.set(false);
 ```
 
-or on a connection instance via [limitReferenceDepth(boolean limitReferenceDepth)](https://codion.is/doc/0.18.96/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html#limitReferenceDepth(boolean))
+or on a connection instance via [limitReferenceDepth(boolean limitReferenceDepth)](https://codion.is/doc/0.18.97/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html#limitReferenceDepth(boolean))
 
 ``` java
 connection.limitReferenceDepth(false);
@@ -2924,13 +2997,13 @@ Selecting tracks performs four queries (track + album, mediatype and genre), but
 
 ###### <a href="#_selecting_entities" class="anchor"></a>Selecting entities
 
-[select(Condition condition)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.domain.entity.condition.Condition))
+[select(Condition condition)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.domain.entity.condition.Condition))
 
-[select(Select select)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.db.EntityConnection.Select))
+[select(Select select)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.db.EntityConnection.Select))
 
-[selectSingle(Condition condition)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#selectSingle(is.codion.framework.domain.entity.condition.Condition))
+[selectSingle(Condition condition)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#selectSingle(is.codion.framework.domain.entity.condition.Condition))
 
-[selectSingle(Select select)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#selectSingle(is.codion.framework.db.EntityConnection.Select))
+[selectSingle(Select select)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#selectSingle(is.codion.framework.db.EntityConnection.Select))
 
 ``` java
 List<Entity> artists = connection.select(
@@ -2964,7 +3037,7 @@ List<Entity> nonClassicalTracks = connection.select(
         Track.NOT_IN_PLAYLIST.get(Playlist.ID, classicalPlaylistId));
 ```
 
-[select(Key key)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.domain.entity.Entity.Key))
+[select(Key key)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.domain.entity.Entity.Key))
 
 ``` java
 Entities entities = connection.entities();
@@ -2974,7 +3047,7 @@ Entity.Key key = entities.primaryKey(Artist.TYPE, 42L);
 Entity artist = connection.select(key);
 ```
 
-[select(Collection\<Key\> keys)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(java.util.Collection))
+[select(Collection\<Key\> keys)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(java.util.Collection))
 
 ``` java
 Entities entities = connection.entities();
@@ -2989,11 +3062,11 @@ Collection<Entity> artists = connection.select(List.of(key42, key43));
 
 For selecting the values of a single column.
 
-[select(Column\<T\> column)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.domain.entity.attribute.Column))
+[select(Column\<T\> column)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.domain.entity.attribute.Column))
 
-[select(Column\<T\> column, Condition condition)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.domain.entity.attribute.Column,is.codion.framework.domain.entity.condition.Condition))
+[select(Column\<T\> column, Condition condition)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.domain.entity.attribute.Column,is.codion.framework.domain.entity.condition.Condition))
 
-[select(Column\<T\> column, Select select)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.domain.entity.attribute.Column,is.codion.framework.db.EntityConnection.Select))
+[select(Column\<T\> column, Select select)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#select(is.codion.framework.domain.entity.attribute.Column,is.codion.framework.db.EntityConnection.Select))
 
 ``` java
 List<String> customerUsStates =
@@ -3035,9 +3108,9 @@ Note
 </tbody>
 </table>
 
-[iterator(Condition condition)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#iterator(is.codion.framework.domain.entity.condition.Condition))
+[iterator(Condition condition)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#iterator(is.codion.framework.domain.entity.condition.Condition))
 
-[iterator(Select select)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#iterator(is.codion.framework.db.EntityConnection.Select))
+[iterator(Select select)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#iterator(is.codion.framework.db.EntityConnection.Select))
 
 ``` java
 try (EntityResultIterator iterator =
@@ -3052,7 +3125,7 @@ try (EntityResultIterator iterator =
 
 For selecting entities that depend on a set of entities via foreign keys.
 
-[dependencies(Collection\<Entity\> entities)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#dependencies(java.util.Collection))
+[dependencies(Collection\<Entity\> entities)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#dependencies(java.util.Collection))
 
 ``` java
 List<Entity> employees = connection.select(all(Employee.TYPE));
@@ -3066,7 +3139,7 @@ Collection<Entity> customersDependingOnEmployees = dependencies.get(Customer.TYP
 
 For selecting the row count given a count condition.
 
-[count(Count count)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#count(is.codion.framework.db.EntityConnection.Count))
+[count(Count count)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#count(is.codion.framework.db.EntityConnection.Count))
 
 ``` java
 int numberOfItStaff = connection.count(
@@ -3079,13 +3152,13 @@ int numberOfItStaff = connection.count(
 
 For inserting rows.
 
-- [insert(Entity entity)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#insert(is.codion.framework.domain.entity.Entity))
+- [insert(Entity entity)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#insert(is.codion.framework.domain.entity.Entity))
 
-- [insertSelect(Entity entity)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#insertSelect(is.codion.framework.domain.entity.Entity))
+- [insertSelect(Entity entity)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#insertSelect(is.codion.framework.domain.entity.Entity))
 
-- [insert(Collection\<Entity\> entities)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#insert(java.util.Collection))
+- [insert(Collection\<Entity\> entities)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#insert(java.util.Collection))
 
-- [insertSelect(Collection\<Entity\> entities)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#insertSelect(java.util.Collection))
+- [insertSelect(Collection\<Entity\> entities)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#insertSelect(java.util.Collection))
 
 ``` java
 Entities entities = connection.entities();
@@ -3128,13 +3201,13 @@ Important
 </tbody>
 </table>
 
-- [update(Entity entity)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#update(is.codion.framework.domain.entity.Entity))
+- [update(Entity entity)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#update(is.codion.framework.domain.entity.Entity))
 
-- [updateSelect(Entity entity)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#updateSelect(is.codion.framework.domain.entity.Entity))
+- [updateSelect(Entity entity)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#updateSelect(is.codion.framework.domain.entity.Entity))
 
-- [update(Collection\<Entity\> entities)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#update(java.util.Collection))
+- [update(Collection\<Entity\> entities)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#update(java.util.Collection))
 
-- [updateSelect(Collection\<Entity\> entities)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#updateSelect(java.util.Collection))
+- [updateSelect(Collection\<Entity\> entities)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#updateSelect(java.util.Collection))
 
 ``` java
 Entity myBand = connection.selectSingle(
@@ -3155,7 +3228,7 @@ connection.update(customersWithoutPhoneNo);
 
 <a href="#_optimistic_locking" class="anchor"></a>Optimistic locking
 
-The framework performs optimistic locking during updates using the methods above. This is done by selecting the entities being updated **FOR UPDATE NOWAIT** (as far as supported by the underlying database), an update of a row locked by another transaction failing at once rather than waiting, and comparing all original values to the current row values, throwing an exception if one or more values differ or the row is missing. Optimistic locking is field-based: any difference between original and current values causes an update to fail.
+The framework performs optimistic locking during updates using the methods above. This is done by selecting the entities being updated **FOR UPDATE NOWAIT** (as far as supported by the underlying database), an update of a row locked by another transaction failing at once rather than waiting, and comparing all original values to the current row values, throwing an exception if one or more values differ or the row is missing. Optimistic locking is field-based: any difference between original and current values causes an update to fail. An `OffsetDateTime` is compared by its instant, since a database keeping the instant alone, PostgreSQL for example, returns it in an offset of its own.
 
 ``` java
 entity.set(Album.TITLE, "New Title");
@@ -3183,23 +3256,23 @@ Optimistic locking can be turned off system-wide using a system property:
 codion.db.optimisticLocking=false
 ```
 
-or by using the [LocalEntityConnection.OPTIMISTIC_LOCKING](https://codion.is/doc/0.18.96/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html#OPTIMISTIC_LOCKING) configuration value:
+or by using the [LocalEntityConnection.OPTIMISTIC_LOCKING](https://codion.is/doc/0.18.97/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html#OPTIMISTIC_LOCKING) configuration value:
 
 ``` java
 LocalEntityConnection.OPTIMISTIC_LOCKING.set(false);
 ```
 
-or on a connection instance via [optimisticLocking()](https://codion.is/doc/0.18.96/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html#optimisticLocking(boolean)):
+or on a connection instance via [optimisticLocking()](https://codion.is/doc/0.18.97/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html#optimisticLocking(boolean)):
 
 ``` java
 connection.optimisticLocking(false);
 ```
 
-or on a per-entity basis via [EntityDefinition.Builder.optimisticLocking(false)](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityDefinition.Builder.html#optimisticLocking(boolean)).
+or on a per-entity basis via [EntityDefinition.Builder.optimisticLocking(false)](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityDefinition.Builder.html#optimisticLocking(boolean)).
 
 For updating by condition.
 
-- [update(Update update)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#update(is.codion.framework.db.EntityConnection.Update))
+- [update(Update update)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#update(is.codion.framework.db.EntityConnection.Update))
 
 ``` java
 connection.update(
@@ -3215,7 +3288,7 @@ int updateCount = connection.update(
 
 For deleting existing rows.
 
-- [delete(Condition condition)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#delete(is.codion.framework.domain.entity.condition.Condition))
+- [delete(Condition condition)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#delete(is.codion.framework.domain.entity.condition.Condition))
 
 ``` java
 Entity aquaman = connection.selectSingle(
@@ -3237,9 +3310,9 @@ int albumsDeleted = connection.delete(
         Album.ARTIST_FK.equalTo(aquaman));
 ```
 
-- [delete(Key key)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#delete(is.codion.framework.domain.entity.Entity.Key))
+- [delete(Key key)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#delete(is.codion.framework.domain.entity.Entity.Key))
 
-- [delete(Collection\<Key\> keys)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#delete(java.util.Collection))
+- [delete(Collection\<Key\> keys)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#delete(java.util.Collection))
 
 ``` java
 Entity audioslave = connection.selectSingle(
@@ -3274,9 +3347,9 @@ connection.delete(Entity.primaryKeys(toDelete));
 
 ###### <a href="#_function" class="anchor"></a>Function
 
-- [execute(FunctionType functionType)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#execute(is.codion.framework.domain.operation.FunctionType))
+- [execute(FunctionType functionType)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#execute(is.codion.framework.domain.operation.FunctionType))
 
-- [execute(FunctionType functionType, P parameter)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#execute(is.codion.framework.domain.operation.FunctionType,P))
+- [execute(FunctionType functionType, P parameter)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#execute(is.codion.framework.domain.operation.FunctionType,P))
 
 ``` java
 List<Long> trackIds = List.of(123L, 1234L);
@@ -3297,9 +3370,9 @@ Entity playlist = connection.execute(Playlist.RANDOM_PLAYLIST,
 
 ###### <a href="#_procedure" class="anchor"></a>Procedure
 
-- [execute(ProcedureType procedureType)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#execute(is.codion.framework.domain.operation.ProcedureType))
+- [execute(ProcedureType procedureType)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#execute(is.codion.framework.domain.operation.ProcedureType))
 
-- [execute(ProcedureType procedureType, P parameter)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#execute(is.codion.framework.domain.operation.ProcedureType,P))
+- [execute(ProcedureType procedureType, P parameter)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#execute(is.codion.framework.domain.operation.ProcedureType,P))
 
 ``` java
 connection.execute(Invoice.UPDATE_TOTALS, List.of(1234L, 3412L));
@@ -3309,7 +3382,7 @@ connection.execute(Invoice.UPDATE_TOTALS, List.of(1234L, 3412L));
 
 ###### <a href="#_report" class="anchor"></a>report
 
-- [report(ReportType reportType, P reportParameters)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#report(is.codion.framework.domain.report.ReportType,P))
+- [report(ReportType reportType, P reportParameters)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#report(is.codion.framework.domain.report.ReportType,P))
 
 ``` java
 Map<String, Object> reportParameters = new HashMap<>();
@@ -3327,9 +3400,9 @@ Codion encourages declarative transaction boundaries using lambdas or anonymous 
 
 Most use cases are covered by:
 
-- [EntityConnection.transaction(EntityConnection, Transactional transactional)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#transaction(is.codion.framework.db.EntityConnection,is.codion.framework.db.EntityConnection.Transactional)) – no return value
+- [EntityConnection.transaction(EntityConnection, Transactional transactional)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#transaction(is.codion.framework.db.EntityConnection,is.codion.framework.db.EntityConnection.Transactional)) – no return value
 
-- [EntityConnection.transaction(EntityConnection, TransactionalResult transactional)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#transaction(is.codion.framework.db.EntityConnection,is.codion.framework.db.EntityConnection.TransactionalResult)) – with return value
+- [EntityConnection.transaction(EntityConnection, TransactionalResult transactional)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#transaction(is.codion.framework.db.EntityConnection,is.codion.framework.db.EntityConnection.TransactionalResult)) – with return value
 
 These methods perform a commit on success and rollback on failure.
 
@@ -3495,7 +3568,7 @@ catch (Throwable e) {
 
 ###### <a href="#_savepoints" class="anchor"></a>Savepoints
 
-Within a transaction, a savepoint allows undoing part of the work without ending the transaction. [EntityConnection.savepoint(EntityConnection, Transactional)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#savepoint(is.codion.framework.db.EntityConnection,is.codion.framework.db.EntityConnection.Transactional)) runs the given work in a savepoint, releasing it on success and rolling back to it on failure, rethrowing the exception, the transaction remaining open either way, unless the database rolled it back, as it may on a deadlock, see below.
+Within a transaction, a savepoint allows undoing part of the work without ending the transaction. [EntityConnection.savepoint(EntityConnection, Transactional)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#savepoint(is.codion.framework.db.EntityConnection,is.codion.framework.db.EntityConnection.Transactional)) runs the given work in a savepoint, releasing it on success and rolling back to it on failure, rethrowing the exception, the transaction remaining open either way, unless the database rolled it back, as it may on a deadlock, see below.
 
 ``` java
 Entities entities = connection.entities();
@@ -3521,7 +3594,7 @@ EntityConnection.transaction(connection, () -> {
 });
 ```
 
-For finer control, [savepoint()](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#savepoint()) sets a savepoint in the open transaction, [rollback(Savepoint)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#rollback(is.codion.framework.db.EntityConnection.Savepoint)) undoes the work done after it and [release(Savepoint)](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#release(is.codion.framework.db.EntityConnection.Savepoint)) keeps it. Either ends the savepoint, along with any set after it, and savepoints end with their transaction. The connection keeps track of its savepoints, so these rules hold on every database, which on their own disagree on several of them.
+For finer control, [savepoint()](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#savepoint()) sets a savepoint in the open transaction, [rollback(Savepoint)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#rollback(is.codion.framework.db.EntityConnection.Savepoint)) undoes the work done after it and [release(Savepoint)](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#release(is.codion.framework.db.EntityConnection.Savepoint)) keeps it. Either ends the savepoint, along with any set after it, and savepoints end with their transaction. The connection keeps track of its savepoints, so these rules hold on every database, which on their own disagree on several of them.
 
 <table>
 <colgroup>
@@ -3555,7 +3628,7 @@ Warning
 
 ##### <a href="#_query_cache" class="anchor"></a>Query cache
 
-[cacheQueries()](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#cacheQueries()) enables query result caching on the connection until the returned QueryCache is closed. While active, identical selects return the cached result, which is intended for short-lived, read-only scopes, such as application or model initialization, where the same lookup entities would otherwise be selected repeatedly.
+[cacheQueries()](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#cacheQueries()) enables query result caching on the connection until the returned QueryCache is closed. While active, identical selects return the cached result, which is intended for short-lived, read-only scopes, such as application or model initialization, where the same lookup entities would otherwise be selected repeatedly.
 
 ``` java
 try (QueryCache cache = connection.cacheQueries()) {
@@ -3577,7 +3650,7 @@ Note that the cache is not invalidated by inserts, updates, deletes or transacti
 
 #### <a href="#_connection_builders" class="anchor"></a>1.1.5. Connection Builders
 
-An [EntityConnection](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html) built via one of the builders below manages itself, regardless of protocol (JDBC, RMI, HTTP): it connects on demand, validates the underlying connection before each operation and re-establishes it when it has gone bad.
+An [EntityConnection](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html) built via one of the builders below manages itself, regardless of protocol (JDBC, RMI, HTTP): it connects on demand, validates the underlying connection before each operation and re-establishes it when it has gone bad.
 
 A client therefore holds on to a single **EntityConnection** instance for its lifetime, handing it to the models requiring database access. The instance stays valid across a network failure or a server restart, only the connection underneath it being replaced. If no connection can be established the operation throws.
 
@@ -3598,9 +3671,9 @@ Tip
 
 ##### <a href="#_localentityconnection" class="anchor"></a>LocalEntityConnection
 
-[LocalEntityConnection](https://codion.is/doc/0.18.96/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html)
+[LocalEntityConnection](https://codion.is/doc/0.18.97/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html)
 
-A connection based on a local JDBC connection, available via [connection()](https://codion.is/doc/0.18.96/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html#connection()).
+A connection based on a local JDBC connection, available via [connection()](https://codion.is/doc/0.18.97/api/is.codion.framework.db.local/is/codion/framework/db/local/LocalEntityConnection.html#connection()).
 
 ``` java
 Database.URL.set("jdbc:h2:mem:h2db");
@@ -3623,7 +3696,7 @@ entityConnection.close();
 
 ##### <a href="#_remoteentityconnection" class="anchor"></a>RemoteEntityConnection
 
-[RemoteEntityConnection](https://codion.is/doc/0.18.96/api/is.codion.framework.db.rmi/is/codion/framework/db/rmi/RemoteEntityConnection.html)
+[RemoteEntityConnection](https://codion.is/doc/0.18.97/api/is.codion.framework.db.rmi/is/codion/framework/db/rmi/RemoteEntityConnection.html)
 
 A connection based on a remote RMI connection. Requires a server.
 
@@ -3645,7 +3718,7 @@ entityConnection.close();
 
 ##### <a href="#_httpentityconnection" class="anchor"></a>HttpEntityConnection
 
-[HttpEntityConnection](https://codion.is/doc/0.18.96/api/is.codion.framework.db.http/is/codion/framework/db/http/HttpEntityConnection.html)
+[HttpEntityConnection](https://codion.is/doc/0.18.97/api/is.codion.framework.db.http/is/codion/framework/db/http/HttpEntityConnection.html)
 
 A connection based on a remote HTTP connection. Requires a server.
 
@@ -3666,7 +3739,7 @@ entityConnection.select(entities.primaryKey(Track.TYPE, 42L));
 entityConnection.close();
 ```
 
-For more information see [HTTP Connections](https://codion.is/doc/0.18.96/technical/technical.html#_http_connections) in the technical docs.
+For more information see [HTTP Connections](https://codion.is/doc/0.18.97/technical/technical.html#_http_connections) in the technical docs.
 
 ##### <a href="#_customizing_the_description" class="anchor"></a>Customizing the Description
 
@@ -3684,7 +3757,7 @@ Each connection type has its own default description:
 
 ###### <a href="#_overriding_the_description" class="anchor"></a>Overriding the Description
 
-You can override the default description using the configuration property [EntityConnection.DESCRIPTION](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#DESCRIPTION)
+You can override the default description using the configuration property [EntityConnection.DESCRIPTION](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/EntityConnection.html#DESCRIPTION)
 
 ``` java
 EntityConnection.DESCRIPTION.set("MyDescription");
@@ -3727,7 +3800,7 @@ HttpEntityConnection.builder()
 
 ##### <a href="#_supplying_the_domain" class="anchor"></a>Supplying the domain
 
-A client provides its domain model to the connection builder via [HttpEntityConnection.Builder.domain(Domain)](https://codion.is/doc/0.18.96/api/is.codion.framework.db.http/is/codion/framework/db/http/HttpEntityConnection.Builder.html#domain(is.codion.framework.domain.Domain)). Without it, the client fetches the entity definitions from the server on connect — that reply is the one JSON-mode response carrying a Java-serialized object. A client with an injected domain skips the round trip and, if it avoids Java-serialized report results (see below), performs **no Java deserialization at all**.
+A client provides its domain model to the connection builder via [HttpEntityConnection.Builder.domain(Domain)](https://codion.is/doc/0.18.97/api/is.codion.framework.db.http/is/codion/framework/db/http/HttpEntityConnection.Builder.html#domain(is.codion.framework.domain.Domain)). Without it, the client fetches the entity definitions from the server on connect — that reply is the one JSON-mode response carrying a Java-serialized object. A client with an injected domain skips the round trip and, if it avoids Java-serialized report results (see below), performs **no Java deserialization at all**.
 
 The choice carries a trade-off in the other direction as well. The domain **implementation** contains the database-level details — physical table and column names (the domain API constants may well be aliases), column expressions, custom select and subquery SQL — and injecting it packages all of that inside the client, where it can be read out of the distributed application. The entity definitions served by the **entities route** deliberately omit these: the database-level fields are transient, so a client that fetches its definitions sees only the domain API surface.
 
@@ -3737,7 +3810,7 @@ The choice carries a trade-off in the other direction as well. The domain **impl
 
 ##### <a href="#_registering_operation_types" class="anchor"></a>Registering operation types
 
-Entities, keys and conditions serialize out of the box. The parameter and return values of database [procedures, functions](#_procedures_functions) and reports are domain-specific types, so the domain registers how they travel, in an [EntityObjectMapper.Configurer](https://codion.is/doc/0.18.96/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.Configurer.html):
+Entities, keys and conditions serialize out of the box. The parameter and return values of database [procedures, functions](#_procedures_functions) and reports are domain-specific types, so the domain registers how they travel, in an [EntityObjectMapper.Configurer](https://codion.is/doc/0.18.97/api/is.codion.framework.json.domain/is/codion/framework/json/domain/EntityObjectMapper.Configurer.html):
 
 ``` java
 public final class ChinookObjectMapperConfigurer extends EntityObjectMapper.AbstractConfigurer {
@@ -3788,7 +3861,7 @@ A report result travels as JSON like a function result, using a registered retur
 
 ##### <a href="#_deployment" class="anchor"></a>Deployment
 
-Exposing the HTTP service outside a trusted network is a deployment decision with security consequences — authentication, authorization, rate limiting, TLS. See [Internet deployment](https://codion.is/doc/0.18.96/technical/technical.html#_internet_deployment) before opening the port.
+Exposing the HTTP service outside a trusted network is a deployment decision with security consequences — authentication, authorization, rate limiting, TLS. See [Internet deployment](https://codion.is/doc/0.18.97/technical/technical.html#_internet_deployment) before opening the port.
 
 ### <a href="#_framework_model" class="anchor"></a>1.2. Framework Model
 
@@ -3798,7 +3871,7 @@ The model layer is a complete, UI-independent application: data retrieval, editi
 
 ##### <a href="#_the_pieces" class="anchor"></a>The pieces
 
-An [EntityModel](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityModel.html) is the composition root for a single entity type: an [edit model](#_entityeditmodel) (wrapping the [editor](#_entityeditor) — the write path), usually a [table model](#_entitytablemodel) (with its [query model](#_entityquerymodel) — the read path), and any detail models.
+An [EntityModel](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityModel.html) is the composition root for a single entity type: an [edit model](#_entityeditmodel) (wrapping the [editor](#_entityeditor) — the write path), usually a [table model](#_entitytablemodel) (with its [query model](#_entityquerymodel) — the read path), and any detail models.
 
 ``` java
     SwingEntityModel customerModel = new SwingEntityModel(Customer.TYPE, connection);
@@ -3894,11 +3967,11 @@ Note
 
 #### <a href="#_entitymodel" class="anchor"></a>1.2.2. EntityModel
 
-The application model layer consists of the [EntityModel](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityModel.html) class and its associates; the [EntityTableModel](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityTableModel.html), which provides a table representation of entities and the [EntityEditModel](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditModel.html) which provides the CRUD operations.
+The application model layer consists of the [EntityModel](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityModel.html) class and its associates; the [EntityTableModel](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityTableModel.html), which provides a table representation of entities and the [EntityEditModel](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditModel.html) which provides the CRUD operations.
 
 An **EntityModel** always contains an **EntityEditModel** instance and usually contains a **EntityTableModel** as well. A default edit model implementation is created automatically by the **EntityTableModel** if one is not supplied via a constructor argument.
 
-<img src="https://codion.is/doc/0.18.96/manual/entity-model-diagram.svg" width="245" height="335" alt="entity model diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/entity-model-diagram.svg" width="245" height="335" alt="entity model diagram" />
 
 ``` java
 public class AddressModel extends SwingEntityModel {
@@ -3922,7 +3995,7 @@ public class CustomerAddressModel extends SwingEntityModel {
 
 An **EntityModel** can contain one or more detail models, usually based on foreign key relationships.
 
-<img src="https://codion.is/doc/0.18.96/manual/entity-detail-model-diagram.svg" width="213" height="81" alt="entity detail model diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/entity-detail-model-diagram.svg" width="213" height="81" alt="entity detail model diagram" />
 
 ``` java
 public class StoreApplicationModel extends SwingEntityApplicationModel {
@@ -3976,13 +4049,13 @@ private void bindEvents() {
 
 ##### <a href="#_examples_5" class="anchor"></a>Examples
 
-- [Employees entity models](https://codion.is/doc/0.18.96/tutorials/employees/employees.html#_model)
+- [Employees entity models](https://codion.is/doc/0.18.97/tutorials/employees/employees.html#_model)
 
 #### <a href="#_entityeditmodel" class="anchor"></a>1.2.3. EntityEditModel
 
-<img src="https://codion.is/doc/0.18.96/manual/entity-edit-model-diagram.svg" width="240" height="208" alt="entity edit model diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/entity-edit-model-diagram.svg" width="240" height="208" alt="entity edit model diagram" />
 
-The [EntityEditModel](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditModel.html) binds an [EntityEditor](#_entityeditor) to a connection, and is the model an [EntityEditPanel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.html) is based on. The editing itself — values, validation, dirty state, insert, update and delete — is the [EntityEditor](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html)'s job, accessed via [editor()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditModel.html#editor()).
+The [EntityEditModel](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditModel.html) binds an [EntityEditor](#_entityeditor) to a connection, and is the model an [EntityEditPanel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.html) is based on. The editing itself — values, validation, dirty state, insert, update and delete — is the [EntityEditor](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html)'s job, accessed via [editor()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditModel.html#editor()).
 
 The simplest edit model requires nothing but a constructor:
 
@@ -4025,7 +4098,7 @@ See [EntityEditor](#_entityeditor) for the editor API this builds on: editing va
 
 ##### <a href="#_combo_box_models" class="anchor"></a>Combo box models
 
-The Swing implementation, [SwingEntityEditModel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.model/is/codion/swing/framework/model/SwingEntityEditModel.html), provides combo box models for foreign keys and column values, shared by the input components bound to them. A combo box model can be initialized eagerly in the constructor — otherwise it is created and refreshed on first use, by the component requesting it.
+The Swing implementation, [SwingEntityEditModel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.model/is/codion/swing/framework/model/SwingEntityEditModel.html), provides combo box models for foreign keys and column values, shared by the input components bound to them. A combo box model can be initialized eagerly in the constructor — otherwise it is created and refreshed on first use, by the component requesting it.
 
 ``` java
 public final class TrackEditModel extends SwingEntityEditModel {
@@ -4043,13 +4116,13 @@ Combo box models based on entities stay consistent automatically: entities inser
 
 #### <a href="#_entityeditor" class="anchor"></a>1.2.4. EntityEditor
 
-The [EntityEditor](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html) is the framework’s write path: it manages a single entity instance being edited — its values, their validity, dirty state and default values — and performs the insert, update and delete operations. An editor is available from every edit model via [editor()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditModel.html#editor()), and everything an [EntityEditPanel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.html) does — component enabling, validation indicators, dirty warnings — it does by observing the editor.
+The [EntityEditor](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html) is the framework’s write path: it manages a single entity instance being edited — its values, their validity, dirty state and default values — and performs the insert, update and delete operations. An editor is available from every edit model via [editor()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditModel.html#editor()), and everything an [EntityEditPanel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.html) does — component enabling, validation indicators, dirty warnings — it does by observing the editor.
 
-The editor exposes two things: the **entity** being edited, via [entity()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#entity()), and an observable **value** for each attribute, via [value(attribute)](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#value(is.codion.framework.domain.entity.attribute.Attribute)).
+The editor exposes two things: the **entity** being edited, via [entity()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#entity()), and an observable **value** for each attribute, via [value(attribute)](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#value(is.codion.framework.domain.entity.attribute.Attribute)).
 
 ##### <a href="#_the_entity" class="anchor"></a>The entity
 
-[EditorEntity](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorEntity.html) represents the entity being edited: **set()** populates the editor, **defaults()** initializes a new entity with default values, **clear()** empties it, **revert()** reverts all modifications. Its [exists()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.Exists.html), [modified()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.Modified.html) and **valid()** observable states drive the UI — an update control is enabled while the entity exists and is modified.
+[EditorEntity](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorEntity.html) represents the entity being edited: **set()** populates the editor, **defaults()** initializes a new entity with default values, **clear()** empties it, **revert()** reverts all modifications. Its [exists()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.Exists.html), [modified()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.Modified.html) and **valid()** observable states drive the UI — an update control is enabled while the entity exists and is modified.
 
 The example below shows the full life cycle: defaults, setting values, insert, modify, update and delete.
 
@@ -4090,13 +4163,13 @@ editor.delete();
 
 ##### <a href="#_editing_values" class="anchor"></a>Editing values
 
-[EditorValue](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html) is a full [Value](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.html) implementation for a single attribute, so anything that can be linked to a **Value** — an input component, another value — can be linked to an attribute of the entity being edited. Each editor value also exposes the state the UI needs: **valid()** and **modified()** observable states, the validation **error()**, the soft **warned()** / **warning()** pair, the **original()** value and **revert()**.
+[EditorValue](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html) is a full [Value](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.html) implementation for a single attribute, so anything that can be linked to a **Value** — an input component, another value — can be linked to an attribute of the entity being edited. Each editor value also exposes the state the UI needs: **valid()** and **modified()** observable states, the validation **error()**, the soft **warned()** / **warning()** pair, the **original()** value and **revert()**.
 
 Two observers notify of changes, with an important distinction:
 
 - **Value.observer()** — notified whenever the value changes, whether by the user or by the framework populating the editor.
 
-- [edited()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#edited()) — notified when the value is changed by an actual edit, **through this EditorValue** or along with another value edited, a foreign key when one of its columns is edited for example. Not when the entity is set, cleared or reverted, nor when a referenced entity is updated or deleted elsewhere.
+- [edited()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#edited()) — notified when the value is changed by an actual edit, **through this EditorValue** or along with another value edited, a foreign key when one of its columns is edited for example. Not when the entity is set, cleared or reverted, nor when a referenced entity is updated or deleted elsewhere.
 
 Use **edited()** to react to user edits without also reacting every time an entity is selected into the editor:
 
@@ -4111,13 +4184,13 @@ trackEdited.when(Objects::isNull)
 
 ##### <a href="#_default_values_and_persistent_values" class="anchor"></a>Default values and persistent values
 
-Each editor value has a [defaultValue()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#defaultValue()) supplier, used by **entity().defaults()** when initializing a new entity. A default value can be configured in the domain model, via the attribute definition, or set on the editor value directly, as in the **UUID** example in the previous section.
+Each editor value has a [defaultValue()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#defaultValue()) supplier, used by **entity().defaults()** when initializing a new entity. A default value can be configured in the domain model, via the attribute definition, or set on the editor value directly, as in the **UUID** example in the previous section.
 
-The [persist()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#persist()) state controls whether a value survives **defaults()** — whether it carries over from one entity to the next. Foreign key values persist by default, since when entering a batch of records the reference typically stays the same, while the other values change.
+The [persist()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#persist()) state controls whether a value survives **defaults()** — whether it carries over from one entity to the next. Foreign key values persist by default, since when entering a batch of records the reference typically stays the same, while the other values change.
 
 ##### <a href="#_foreign_key_values_persist_and_propagate" class="anchor"></a>Foreign key values: persist and propagate
 
-The example below disables persistence for a foreign key and uses [propagate()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#propagate(is.codion.framework.domain.entity.attribute.Attribute,java.util.function.Function)) to populate the invoice billing address from the customer, each time the customer is edited. A propagated value is applied only when the source value actually changes and remains editable by the user afterwards. Selecting the invoice’s original customer again gives back its original billing address, rather than the customer’s current one, so an edit undone leaves the invoice as it was. Had the customer been left to persist, as foreign keys do by default, the next invoice would start out with its billing address as well, a persisted value propagating when the editor is reset to its defaults. A customer updated or deleted elsewhere is not an edit of the invoice and leaves its billing address as it is. An attribute has one propagator, adding another replaces it. An overload of **propagate()** takes a condition on the new value and leaves the target as it is when the condition doesn’t hold, for example to keep the billing address when the customer is cleared.
+The example below disables persistence for a foreign key and uses [propagate()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#propagate(is.codion.framework.domain.entity.attribute.Attribute,java.util.function.Function)) to populate the invoice billing address from the customer, each time the customer is edited. A propagated value is applied only when the source value actually changes and remains editable by the user afterwards. Selecting the invoice’s original customer again gives back its original billing address, rather than the customer’s current one, so an edit undone leaves the invoice as it was. Had the customer been left to persist, as foreign keys do by default, the next invoice would start out with its billing address as well, a persisted value propagating when the editor is reset to its defaults. A customer updated or deleted elsewhere is not an edit of the invoice and leaves its billing address as it is. An attribute has one propagator, adding another replaces it. An overload of **propagate()** takes a condition on the new value and leaves the target as it is when the condition doesn’t hold, for example to keep the billing address when the customer is cleared.
 
 ``` java
 public final class InvoiceEditModel extends SwingEntityEditModel {
@@ -4147,7 +4220,7 @@ public final class InvoiceEditModel extends SwingEntityEditModel {
 
 An entity does not always reach the editor with all its values: a column which is not selected by default, a large one typically, is missing from the row selected in a table, as is a column the table query leaves out. The editor can not save an edit of a value the entity does not hold, having nothing to compare the edit with, and neither has the optimistic locking of an update.
 
-The [populate()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#populate()) state, disabled by default, has the editor hold the value: a new entity holds it as null, and an existing entity set without it gets it loaded, in the background when the editor is bound to a UI. For a foreign key it covers the foreign key’s columns.
+The [populate()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#populate()) state, disabled by default, has the editor hold the value: a new entity holds it as null, and an existing entity set without it gets it loaded, in the background when the editor is bound to a UI. For a foreign key it covers the foreign key’s columns.
 
 <table>
 <colgroup>
@@ -4174,7 +4247,7 @@ Leaving a value out of what is selected is a decision with consequences, and the
 
 ##### <a href="#_inserting_updating_and_deleting" class="anchor"></a>Inserting, updating and deleting
 
-[insert()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#insert()), [update()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#update()) and [delete()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#delete()) operate on the entity being edited and return the resulting entity (or entities, for the collection variants). The entity is validated before insert and update, using the [validator()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#validator()), and an invalid entity fails with an **EntityValidationException** — the same validation continuously reflected by the **valid()** states and **error()** of each editor value.
+[insert()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#insert()), [update()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#update()) and [delete()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#delete()) operate on the entity being edited and return the resulting entity (or entities, for the collection variants). The entity is validated before insert and update, using the [validator()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#validator()), and an invalid entity fails with an **EntityValidationException** — the same validation continuously reflected by the **valid()** states and **error()** of each editor value.
 
 Validation has a second, softer severity. **EntityValidator.warning()** reports a value the entity may carry but probably should not — implausible, out of the ordinary, worth a second look — and blocks nothing: insert and update proceed and **valid()** stays true. It is the tier for a value that is frequently odd *and* correct, where rejecting outright either blocks a true record or teaches the user to enter a plausible lie. Each editor value reflects it through **warned()** and **warning()**, and components indicate it separately from invalidity (**EntityEditPanel.Config.warningIndicator**).
 
@@ -4195,7 +4268,7 @@ Note
 
 ##### <a href="#_custom_persistence" class="anchor"></a>Custom persistence
 
-[EntityPersistence](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityPersistence.html) replaces how an editor performs its insert, update and delete — without changing anything else about it. Here invoice line operations run in a transaction which also updates the totals of the affected invoices, via a database procedure:
+[EntityPersistence](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityPersistence.html) replaces how an editor performs its insert, update and delete — without changing anything else about it. Here invoice line operations run in a transaction which also updates the totals of the affected invoices, via a database procedure:
 
 ``` java
 final class InvoiceLinePersistence implements EntityPersistence {
@@ -4232,7 +4305,7 @@ final class InvoiceLinePersistence implements EntityPersistence {
 }
 ```
 
-The persistence of an entity type belongs to every editor of that type, including the ones the framework creates on its own, such as those of a dependencies panel, where invoice lines can be deleted as well. An [EntityPersistence.Factory](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityPersistence.Factory.html) registered for the domain provides it, each editor asking for the persistence of its entity type when created:
+The persistence of an entity type belongs to every editor of that type, including the ones the framework creates on its own, such as those of a dependencies panel, where invoice lines can be deleted as well. An [EntityPersistence.Factory](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityPersistence.Factory.html) registered for the domain provides it, each editor asking for the persistence of its entity type when created:
 
 ``` java
 public final class ChinookPersistenceFactory implements EntityPersistence.Factory {
@@ -4274,7 +4347,7 @@ containing the fully qualified class name:
 is.codion.demos.chinook.model.ChinookPersistenceFactory
 ```
 
-A persistence set on an editor via [persistence()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#persistence()) replaces the factory’s for that editor alone, null restoring it. Here the playlist edit model deletes the tracks of a playlist along with it:
+A persistence set on an editor via [persistence()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#persistence()) replaces the factory’s for that editor alone, null restoring it. Here the playlist edit model deletes the tracks of a playlist along with it:
 
 ``` java
 public final class PlaylistEditModel extends SwingEntityEditModel {
@@ -4301,7 +4374,7 @@ public final class PlaylistEditModel extends SwingEntityEditModel {
 
 ##### <a href="#_detail_editors" class="anchor"></a>Detail editors
 
-An editor can edit related entities alongside its own, via [detail()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#detail()) and [EditorLink](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EditorLink.html). A detail editor is populated when the master entity is set, and its entity is inserted, updated or deleted along with the master, in the same transaction. The link’s **present** predicate decides whether the detail entity should exist at all — a detail entity failing the predicate is deleted rather than saved.
+An editor can edit related entities alongside its own, via [detail()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#detail()) and [EditorLink](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EditorLink.html). A detail editor is populated when the master entity is set, and its entity is inserted, updated or deleted along with the master, in the same transaction. The link’s **present** predicate decides whether the detail entity should exist at all — a detail entity failing the predicate is deleted rather than saved.
 
 Here customer preferences are edited alongside the customer:
 
@@ -4391,7 +4464,7 @@ public final class ArtistEditModel extends SwingEntityEditModel {
 
 ##### <a href="#_editor_events" class="anchor"></a>Editor Events
 
-[EntityEditor.PersistEvents](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.PersistEvents.html) available via [EntityEditor.events()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#events()) provides before and after notifications for insert, update and delete, as well as a general post-persistence notification.
+[EntityEditor.PersistEvents](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.PersistEvents.html) available via [EntityEditor.events()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#events()) provides before and after notifications for insert, update and delete, as well as a general post-persistence notification.
 
 ``` java
     SwingEntityModel invoiceLineModel = new SwingEntityModel(InvoiceLine.TYPE, connection);
@@ -4405,15 +4478,15 @@ public final class ArtistEditModel extends SwingEntityEditModel {
 
 ##### <a href="#_application_events" class="anchor"></a>Application Events
 
-[PersistenceEvents](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/PersistenceEvents.html) provides application-wide insert, update and delete notifications for all available entity types. These are what keep the rest of a running application consistent without any wiring: combo box models refresh or reconcile, search model selections receive updated instances, table models react to insert and delete, and foreign key values in other editors are replaced when the entity they reference is updated or deleted elsewhere. Reach for these events when application logic must react to persistence outcomes regardless of **which** editor performed the operation.
+[PersistenceEvents](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/PersistenceEvents.html) provides application-wide insert, update and delete notifications for all available entity types. These are what keep the rest of a running application consistent without any wiring: combo box models refresh or reconcile, search model selections receive updated instances, table models react to insert and delete, and foreign key values in other editors are replaced when the entity they reference is updated or deleted elsewhere. Reach for these events when application logic must react to persistence outcomes regardless of **which** editor performed the operation.
 
-By default, an EntityEditor posts its persist events to the global **PersistenceEvents** instance, but that can be configured either globally via the [EntityEditor.PUBLISH_PERSISTENCE_EVENTS](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#PUBLISH_PERSISTENCE_EVENTS) configuration value or per instance using [EntityEditor.settings()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#settings()).
+By default, an EntityEditor posts its persist events to the global **PersistenceEvents** instance, but that can be configured either globally via the [EntityEditor.PUBLISH_PERSISTENCE_EVENTS](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#PUBLISH_PERSISTENCE_EVENTS) configuration value or per instance using [EntityEditor.settings()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.html#settings()).
 
 #### <a href="#_entitytablemodel" class="anchor"></a>1.2.5. EntityTableModel
 
-<img src="https://codion.is/doc/0.18.96/manual/entity-table-model-diagram.svg" width="226" height="246" alt="entity table model diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/entity-table-model-diagram.svg" width="226" height="246" alt="entity table model diagram" />
 
-The [EntityTableModel](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityTableModel.html) provides a table representation of entities: the **items** fetched by its [EntityQueryModel](#_entityquerymodel), a **selection** and an **editModel** for editing them.
+The [EntityTableModel](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityTableModel.html) provides a table representation of entities: the **items** fetched by its [EntityQueryModel](#_entityquerymodel), a **selection** and an **editModel** for editing them.
 
 Every **EntityTableModel** contains an **EntityEditModel** instance — a default one is created automatically unless one is supplied via a constructor argument.
 
@@ -4439,7 +4512,7 @@ public class CustomerAddressTableModel extends SwingEntityTableModel {
 
 **items().refresh()** populates the table by running the [query model](#_entityquerymodel)'s query — the condition, attributes, order by and limit it is configured with. **selection()** provides the selected items and indexes as observable values, which is what selection-scoped controls bind their enabled state to, and what master models propagate to their detail models.
 
-When entities of the table’s type are inserted, updated or deleted anywhere in the application, the table model reacts: updated rows are replaced in place, deleted rows removed, and inserted entities added according to the [onInsert()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityTableModel.html#onInsert()) strategy — prepended by default, appended, or ignored.
+When entities of the table’s type are inserted, updated or deleted anywhere in the application, the table model reacts: updated rows are replaced in place, deleted rows removed, and inserted entities added according to the [onInsert()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityTableModel.html#onInsert()) strategy — prepended by default, appended, or ignored.
 
 ##### <a href="#_application_logic" class="anchor"></a>Application logic
 
@@ -4472,7 +4545,7 @@ The task above is a **ResultTaskHandler**, prepared by the model and executed by
 
 #### <a href="#_entityquerymodel" class="anchor"></a>1.2.6. EntityQueryModel
 
-The [EntityQueryModel](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityQueryModel.html) manages how entities are fetched from the database for table models. It provides fine-grained control over query conditions, result limits, ordering, and custom data sources.
+The [EntityQueryModel](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityQueryModel.html) manages how entities are fetched from the database for table models. It provides fine-grained control over query conditions, result limits, ordering, and custom data sources.
 
 ##### <a href="#_overview_2" class="anchor"></a>Overview
 
@@ -4503,7 +4576,7 @@ The [EntityQueryModel](https://codion.is/doc/0.18.96/api/is.codion.framework.mod
 
 ###### <a href="#_entity_conditions" class="anchor"></a>Entity Conditions
 
-The primary condition mechanism is the [EntityConditions](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityConditions.html), which provides a flexible way to build complex queries:
+The primary condition mechanism is the [EntityConditions](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityConditions.html), which provides a flexible way to build complex queries:
 
 ``` java
     SwingEntityModel customerModel = new SwingEntityModel(Customer.TYPE, connection);
@@ -4532,10 +4605,10 @@ Beyond the table condition model, you can add custom WHERE and/or HAVING conditi
     AdditionalConditions additional = customerModel.tableModel().query().conditions().additional();
 
     // Single additional condition
-    additional.where().set(() -> Customer.COUNTRY.equalTo("Iceland"));
+    additional.where().set(Customer.COUNTRY.equalTo("Iceland"));
 
     // Multiple conditions with custom conjunction
-    additional.where().set(() -> Condition.or(
+    additional.where().set(Condition.or(
             Customer.CITY.equalTo("Reykjavik"),
             Customer.CITY.equalTo("Akureyri")
     ));
@@ -4596,12 +4669,25 @@ For complex queries that can’t be expressed through conditions, provide a cust
 ``` java
     SwingEntityModel customerModel = new SwingEntityModel(Customer.TYPE, connection);
 
-    customerModel.tableModel().query().dataSource().set(query -> {
-      // Custom query with complex joins or database-specific features
-      return query.connection().select(Select.where(customComplexCondition())
-              .attributes(Customer.ADDRESS, Customer.CITY, Customer.COUNTRY));
+    customerModel.tableModel().query().dataSource().set(select -> {
+      // Prepared on the thread refreshing, where anything the query is based on is read.
+      // A custom query with complex joins or database-specific features
+      Select custom = Select.where(customComplexCondition())
+              .attributes(Customer.ADDRESS, Customer.CITY, Customer.COUNTRY)
+              .build();
+
+      // The fetch, performed in the background
+      return () -> connection.select(custom);
     });
 ```
+
+A data source works in two steps. `prepare()` is called on the thread asking for the refresh, the UI thread as a rule, with the `Select` the query model built from its conditions, attributes, limit and order. It is where anything else the query is based on is read, the selection of another model for example, and it returns the fetch, which is performed in the background when the refresh is asynchronous. What the fetch is based on may therefore change as soon as the refresh has been asked for, without affecting it.
+
+- A condition which follows something else, a selection or a value, belongs with the conditions, as an additional condition set when that something changes, so that `conditions().modified()` knows about it.
+
+- A condition for a single query is added to a copy of the `Select`, `select.copy().where(…​)`, the conditions themselves unaffected.
+
+- The data source is not asked at all when a condition is required and none is enabled, see [Condition Required](#_condition_required).
 
 ##### <a href="#_condition_required" class="anchor"></a>Condition Required
 
@@ -4643,7 +4729,7 @@ Optimize queries by selecting only needed attributes:
 
 #### <a href="#_entitysearchmodel" class="anchor"></a>1.2.7. EntitySearchModel
 
-The [EntitySearchModel](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html) is the model component underlying the [EntitySearchField](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/component/EntitySearchField.html) UI component. It provides entity search functionality with support for multi-column text searching and entity selection.
+The [EntitySearchModel](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html) is the model component underlying the [EntitySearchField](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/component/EntitySearchField.html) UI component. It provides entity search functionality with support for multi-column text searching and entity selection.
 
 ##### <a href="#_overview_3" class="anchor"></a>Overview
 
@@ -4717,6 +4803,8 @@ The search model supports different wildcard configurations:
 
 - **Multi-word search**: `spaceAsWildcard().set(true)` - "john reyk" → "%john%reyk%"
 
+A `%` in the search string is a wildcard as well, every other character is searched for as it is.
+
 ##### <a href="#_selection_management" class="anchor"></a>Selection Management
 
 The search model holds a single selected entity. To collect several, a UI component wraps the search field in a multi-value input, which keeps the collected entities itself.
@@ -4749,18 +4837,18 @@ Search model selection
 
 | Configuration value                                                                                                                        | Default | Description                                                                                                                       |
 |--------------------------------------------------------------------------------------------------------------------------------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------|
-| [EntitySearchModel.PERSISTENCE_AWARE](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#PERSISTENCE_AWARE) | true    | Whether search models react to entity persistence events, replacing the selected entity when updated and clearing it when deleted |
-| [EntitySearchModel.DEFAULT_LIMIT](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#DEFAULT_LIMIT)         | none    | The default search result limit                                                                                                   |
-| [EntitySearchModel.WILDCARD_PREFIX](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#WILDCARD_PREFIX)     | true    | Whether a wildcard is prepended to the search string by default                                                                   |
-| [EntitySearchModel.WILDCARD_POSTFIX](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#WILDCARD_POSTFIX)   | true    | Whether a wildcard is appended to the search string by default                                                                    |
-| [EntitySearchModel.SPACE_AS_WILDCARD](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#SPACE_AS_WILDCARD) | true    | Whether spaces in the search string are replaced with wildcards by default                                                        |
-| [EntitySearchModel.CASE_SENSITIVE](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#CASE_SENSITIVE)       | false   | Whether searching is case-sensitive by default                                                                                    |
+| [EntitySearchModel.PERSISTENCE_AWARE](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#PERSISTENCE_AWARE) | true    | Whether search models react to entity persistence events, replacing the selected entity when updated and clearing it when deleted |
+| [EntitySearchModel.DEFAULT_LIMIT](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#DEFAULT_LIMIT)         | none    | The default search result limit                                                                                                   |
+| [EntitySearchModel.WILDCARD_PREFIX](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#WILDCARD_PREFIX)     | true    | Whether a wildcard is prepended to the search string by default                                                                   |
+| [EntitySearchModel.WILDCARD_POSTFIX](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#WILDCARD_POSTFIX)   | true    | Whether a wildcard is appended to the search string by default                                                                    |
+| [EntitySearchModel.SPACE_AS_WILDCARD](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#SPACE_AS_WILDCARD) | true    | Whether spaces in the search string are replaced with wildcards by default                                                        |
+| [EntitySearchModel.CASE_SENSITIVE](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntitySearchModel.html#CASE_SENSITIVE)       | false   | Whether searching is case-sensitive by default                                                                                    |
 
 Table 1. EntitySearchModel Configuration
 
 #### <a href="#_entitytreemodel" class="anchor"></a>1.2.8. EntityTreeModel
 
-The [EntityTreeModel](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityTreeModel.html) is a [FilterTreeModel](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/component/tree/FilterTreeModel.html) of entities, arranged by foreign keys: the children of a node are the entities referencing it via the configured foreign keys, selected when the node is first expanded.
+The [EntityTreeModel](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityTreeModel.html) is a [FilterTreeModel](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/component/tree/FilterTreeModel.html) of entities, arranged by foreign keys: the children of a node are the entities referencing it via the configured foreign keys, selected when the node is first expanded.
 
 ##### <a href="#_self_referencing_trees" class="anchor"></a>Self-referencing trees
 
@@ -4866,7 +4954,7 @@ The model updates when refreshed, `nodes().refresh(path)` reloading a node and t
 
 ##### <a href="#_swing" class="anchor"></a>Swing
 
-The [SwingEntityTreeModel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.model/is/codion/swing/framework/model/component/SwingEntityTreeModel.html) is the Swing `TreeModel` based version, for a [FilterTree](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/tree/FilterTree.html).
+The [SwingEntityTreeModel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.model/is/codion/swing/framework/model/component/SwingEntityTreeModel.html) is the Swing `TreeModel` based version, for a [FilterTree](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/tree/FilterTree.html).
 
 ``` java
 SwingEntityTreeModel treeModel = SwingEntityTreeModel.builder()
@@ -4884,7 +4972,7 @@ FilterTree<Entity> tree = FilterTree.builder()
 
 ##### <a href="#_over_a_table_model" class="anchor"></a>Over a table model
 
-The [EntityTableTreeModel](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityTableTreeModel.html) arranges the rows of a table model as a tree, by a foreign key referencing the parent, without queries of its own.
+The [EntityTableTreeModel](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityTableTreeModel.html) arranges the rows of a table model as a tree, by a foreign key referencing the parent, without queries of its own.
 
 ``` java
 SwingEntityTableModel tableModel = new SwingEntityTableModel(Employee.TYPE, connection);
@@ -4908,7 +4996,7 @@ The tree follows the rows the table model shows, its included items, siblings in
 
 Where the table holds only part of a large hierarchy, an `EntityTreeModel`, loading each level as it is expanded, is the better fit.
 
-The [SwingEntityTableTreeModel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.model/is/codion/swing/framework/model/component/SwingEntityTableTreeModel.html) is the Swing version, its `FilterTree` placed by the application, beside the table by overriding `layoutPanel()`:
+The [SwingEntityTableTreeModel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.model/is/codion/swing/framework/model/component/SwingEntityTableTreeModel.html) is the Swing version, its `FilterTree` placed by the application, beside the table by overriding `layoutPanel()`:
 
 ``` java
 private final JScrollPane treeScrollPane;
@@ -5010,7 +5098,7 @@ Model linking provides the mechanism for establishing master-detail relationship
 
 ##### <a href="#_overview_4" class="anchor"></a>Overview
 
-The [ModelLink](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/ModelLink.html) API enables automatic detail model filtering based on master selection and propagation of data changes.
+The [ModelLink](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/ModelLink.html) API enables automatic detail model filtering based on master selection and propagation of data changes.
 
 ``` java
     // Invoice -> InvoiceLines
@@ -5042,7 +5130,7 @@ Create links with specific behavior:
                       if (selectedCustomers.size() > 1) {
                         // Handle multi-selection differently
                         invoiceModel.tableModel().query().conditions().clear();
-                        invoiceModel.tableModel().query().conditions().additional().where().set(() ->
+                        invoiceModel.tableModel().query().conditions().additional().where().set(
                                 Invoice.CUSTOMER_FK.in(selectedCustomers)
                         );
                       }
@@ -5054,7 +5142,7 @@ Create links with specific behavior:
 
 ##### <a href="#_automatic_foreign_key_management" class="anchor"></a>Automatic Foreign Key Management
 
-The [ForeignKeyModelLink](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/ForeignKeyModelLink.html) specializes `ModelLink` for foreign key relationships:
+The [ForeignKeyModelLink](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/ForeignKeyModelLink.html) specializes `ModelLink` for foreign key relationships:
 
 ``` java
     SwingEntityModel customerModel = new SwingEntityModel(Customer.TYPE, connection);
@@ -5122,7 +5210,7 @@ Deep master-detail chains:
 
 #### <a href="#_entityapplicationmodel" class="anchor"></a>1.2.10. EntityApplicationModel
 
-<img src="https://codion.is/doc/0.18.96/manual/entity-application-model-diagram.svg" width="192" height="189" alt="entity application model diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/entity-application-model-diagram.svg" width="192" height="189" alt="entity application model diagram" />
 
 The **EntityApplicationModel** class serves as the base for the application. Its main purpose is to hold references to the root EntityModel instances used by the application.
 
@@ -5155,7 +5243,7 @@ public class StoreApplicationModel extends SwingEntityApplicationModel {
 
 The application load testing harness is used to see how your application, server and database handle multiple concurrent users.
 
-This is done by using the [LoadTestModel](https://codion.is/doc/0.18.96/api/is.codion.tools.loadtest.model/is/codion/tools/loadtest/model/LoadTestModel.html) and [LoadTestPanel](https://codion.is/doc/0.18.96/api/is.codion.tools.loadtest.ui/is/codion/tools/loadtest/ui/LoadTestPanel.html) classes as shown below.
+This is done by using the [LoadTestModel](https://codion.is/doc/0.18.97/api/is.codion.tools.loadtest.model/is/codion/tools/loadtest/model/LoadTestModel.html) and [LoadTestPanel](https://codion.is/doc/0.18.97/api/is.codion.tools.loadtest.ui/is/codion/tools/loadtest/ui/LoadTestPanel.html) classes as shown below.
 
 ``` java
 public class StoreLoadTest {
@@ -5210,19 +5298,19 @@ public class StoreLoadTest {
 
 ##### <a href="#_examples_6" class="anchor"></a>Examples
 
-- [Employees application load test](https://codion.is/doc/0.18.96/tutorials/employees/employees.html#_load_test)
+- [Employees application load test](https://codion.is/doc/0.18.97/tutorials/employees/employees.html#_load_test)
 
-- [Chinook application load test](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_load_test)
+- [Chinook application load test](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_load_test)
 
-- [Petstore application load test](https://codion.is/doc/0.18.96/tutorials/petstore/petstore.html#_load_test)
+- [Petstore application load test](https://codion.is/doc/0.18.97/tutorials/petstore/petstore.html#_load_test)
 
 ### <a href="#_framework_ui" class="anchor"></a>1.3. Framework UI
 
 #### <a href="#_entitypanel" class="anchor"></a>1.3.1. EntityPanel
 
-<img src="https://codion.is/doc/0.18.96/manual/entity-panel-diagram.svg" width="326" height="227" alt="entity panel diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/entity-panel-diagram.svg" width="326" height="227" alt="entity panel diagram" />
 
-The [EntityPanel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityPanel.html) is the base UI class for working with entity instances. It usually consists of an [EntityTablePanel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.html), an [EntityEditPanel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.html), and a set of detail panels representing the entities having a master/detail relationship with the underlying entity.
+The [EntityPanel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityPanel.html) is the base UI class for working with entity instances. It usually consists of an [EntityTablePanel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.html), an [EntityEditPanel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.html), and a set of detail panels representing the entities having a master/detail relationship with the underlying entity.
 
 ##### <a href="#_basics" class="anchor"></a>Basics
 
@@ -5284,7 +5372,7 @@ public final class AlbumPanel extends EntityPanel {
 
 ###### <a href="#_detail_panel_layout" class="anchor"></a>Detail panel layout
 
-By default, detail panels are laid out by a [TabbedDetailLayout](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/TabbedDetailLayout.html): the master panel and its detail panels share a split pane, with the detail panels in a tabbed pane on the right. A detail panel can be expanded, collapsed or torn out into a separate window, with both the mouse and the keyboard (see [navigation](#_entity_panel_navigation) below).
+By default, detail panels are laid out by a [TabbedDetailLayout](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/TabbedDetailLayout.html): the master panel and its detail panels share a split pane, with the detail panels in a tabbed pane on the right. A detail panel can be expanded, collapsed or torn out into a separate window, with both the mouse and the keyboard (see [navigation](#_entity_panel_navigation) below).
 
 The layout is configurable per panel — the invoice panel below opts out entirely, since its invoice line panel is embedded in the edit panel itself, while still registering the panel for keyboard navigation:
 
@@ -5318,9 +5406,9 @@ The complete, current shortcut reference is available in any running application
 
 #### <a href="#_entityeditpanel" class="anchor"></a>1.3.2. EntityEditPanel
 
-The [EntityEditPanel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.html) manages the input components (text fields, combo boxes and such) for editing an entity instance.
+The [EntityEditPanel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.html) manages the input components (text fields, combo boxes and such) for editing an entity instance.
 
-When extending an **EntityEditPanel** you must implement the **initializeUI()** method, which initializes the edit panel UI. The **EntityEditPanel** class exposes methods for creating input components and linking them to the underlying [EntityEditModel](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditModel.html) instance.
+When extending an **EntityEditPanel** you must implement the **initializeUI()** method, which initializes the edit panel UI. The **EntityEditPanel** class exposes methods for creating input components and linking them to the underlying [EntityEditModel](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditModel.html) instance.
 
 ``` java
 public class CustomerEditPanel extends EntityEditPanel {
@@ -5458,9 +5546,9 @@ add(firstNamePanel);
 
 ###### <a href="#_boolean_2" class="anchor"></a>Boolean
 
-[booleanComboBox(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#booleanComboBox(is.codion.framework.domain.entity.attribute.Attribute))
+[booleanComboBox(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#booleanComboBox(is.codion.framework.domain.entity.attribute.Attribute))
 
-[checkBox(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#checkBox(is.codion.framework.domain.entity.attribute.Attribute))
+[checkBox(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#checkBox(is.codion.framework.domain.entity.attribute.Attribute))
 
 ``` java
 JCheckBox checkBox = create()
@@ -5478,13 +5566,13 @@ JComboBox<Item<Boolean>> comboBox = create()
 
 ###### <a href="#_foreign_key" class="anchor"></a>Foreign key
 
-[comboBox(foreignKey)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#comboBox(is.codion.framework.domain.entity.attribute.ForeignKey))
+[comboBox(foreignKey)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#comboBox(is.codion.framework.domain.entity.attribute.ForeignKey))
 
-[searchField(foreignKey)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#searchField(is.codion.framework.domain.entity.attribute.ForeignKey))
+[searchField(foreignKey)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#searchField(is.codion.framework.domain.entity.attribute.ForeignKey))
 
-[textField(foreignKey)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#textField(is.codion.framework.domain.entity.attribute.ForeignKey))
+[textField(foreignKey)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#textField(is.codion.framework.domain.entity.attribute.ForeignKey))
 
-[label(foreignKey)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#label(is.codion.framework.domain.entity.attribute.Attribute))
+[label(foreignKey)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#label(is.codion.framework.domain.entity.attribute.Attribute))
 
 ``` java
 EntityComboBox comboBox = create()
@@ -5517,9 +5605,9 @@ JTextField textField = create()
 
 ###### <a href="#_temporal" class="anchor"></a>Temporal
 
-[temporalInput(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#temporalInput(is.codion.framework.domain.entity.attribute.Attribute))
+[temporalInput(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#temporalInput(is.codion.framework.domain.entity.attribute.Attribute))
 
-[temporalField(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#temporalField(is.codion.framework.domain.entity.attribute.Attribute))
+[temporalField(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#temporalField(is.codion.framework.domain.entity.attribute.Attribute))
 
 ``` java
 TemporalField<LocalDateTime> textField =
@@ -5588,15 +5676,15 @@ bigIntegerField = create()
 
 ###### <a href="#_text" class="anchor"></a>Text
 
-[textField(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#textField(is.codion.framework.domain.entity.attribute.Attribute))
+[textField(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#textField(is.codion.framework.domain.entity.attribute.Attribute))
 
-[maskedTextField(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#maskedTextField(is.codion.framework.domain.entity.attribute.Attribute))
+[maskedTextField(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#maskedTextField(is.codion.framework.domain.entity.attribute.Attribute))
 
-[textArea(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#textArea(is.codion.framework.domain.entity.attribute.Attribute))
+[textArea(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#textArea(is.codion.framework.domain.entity.attribute.Attribute))
 
-[textInput(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#textInput(is.codion.framework.domain.entity.attribute.Attribute))
+[textInput(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#textInput(is.codion.framework.domain.entity.attribute.Attribute))
 
-Text fields, search fields, text inputs and temporal inputs are created with a default number of columns, 12 unless configured, so that an empty field has a reasonable width instead of growing with its contents and distorting the form it occupies. The columns do not restrict the field from stretching when the layout calls for it. The default is specified for the application via [EditorComponents.TEXT_FIELD_COLUMNS](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.html#TEXT_FIELD_COLUMNS), for a panel via [components().defaults().textFieldColumns()](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentDefaults.html#textFieldColumns()), and for a single field via **columns(int)** on the builder. Masked text fields are excluded, since the mask determines their width. Setting the default to 0 disables it, for the application or for a panel, in case the fields should size to their contents.
+Text fields, search fields, text inputs and temporal inputs are created with a default number of columns, 12 unless configured, so that an empty field has a reasonable width instead of growing with its contents and distorting the form it occupies. The columns do not restrict the field from stretching when the layout calls for it. The default is specified for the application via [EditorComponents.TEXT_FIELD_COLUMNS](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.html#TEXT_FIELD_COLUMNS), for a panel via [components().defaults().textFieldColumns()](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentDefaults.html#textFieldColumns()), and for a single field via **columns(int)** on the builder. Masked text fields are excluded, since the mask determines their width. Setting the default to 0 disables it, for the application or for a panel, in case the fields should size to their contents.
 
 ``` java
 JTextField textField = create()
@@ -5621,7 +5709,7 @@ TextInput textInput = create()
 
 ###### <a href="#_selection_2" class="anchor"></a>Selection
 
-[comboBox(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#comboBox(is.codion.framework.domain.entity.attribute.Attribute,javax.swing.ComboBoxModel))
+[comboBox(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#comboBox(is.codion.framework.domain.entity.attribute.Attribute,javax.swing.ComboBoxModel))
 
 ``` java
 DefaultComboBoxModel<String> comboBoxModel =
@@ -5635,7 +5723,7 @@ JComboBox<String> comboBox = create()
 
 ###### <a href="#_items" class="anchor"></a>Items
 
-[itemComboBox(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#itemComboBox(is.codion.framework.domain.entity.attribute.Attribute))
+[itemComboBox(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#itemComboBox(is.codion.framework.domain.entity.attribute.Attribute))
 
 ``` java
 JComboBox<Item<String>> comboBox = create()
@@ -5645,9 +5733,9 @@ JComboBox<Item<String>> comboBox = create()
 
 ##### <a href="#_panels_labels" class="anchor"></a>Panels & labels
 
-[label(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#label(is.codion.framework.domain.entity.attribute.Attribute))
+[label(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#label(is.codion.framework.domain.entity.attribute.Attribute))
 
-[inputPanel(attribute)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#inputPanel(is.codion.framework.domain.entity.attribute.Attribute))
+[inputPanel(attribute)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#inputPanel(is.codion.framework.domain.entity.attribute.Attribute))
 
 ``` java
 JLabel label = create()
@@ -5660,7 +5748,7 @@ JPanel inputPanel = create()
         .build();
 ```
 
-[form(attributes)](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#form(is.codion.framework.domain.entity.attribute.Attribute…​))
+[form(attributes)](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.ComponentFactory.html#form(is.codion.framework.domain.entity.attribute.Attribute…​))
 
 A form lays out the components in the horizontal style, the label beside its input, with **columns(int)** label/input pairs per row and a component added via **span(component)** occupying a row of its own. The label column of each pair column is as wide as its widest label, the input columns absorb the horizontal slack and a label aligns with the baseline of its input, or with its top in case the input has none.
 
@@ -5697,7 +5785,7 @@ EntityEditPanel supports configuration via a lambda in the constructor:
 
 ###### <a href="#_persist_toggles" class="anchor"></a>Persist Toggles
 
-Which values carry over to the next entity, their [persist()](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#persist()) state, can depend on how the user enters the data, grouped by a date one day and by some other value the next. The [persistToggle()](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.html#persistToggle()) set of the edit panel components lets the user choose, for the attributes it contains. A detail editor’s attributes go in the set of its own components, **components().detail().get()**. A pin following the caption of the component’s label shows the state, dimmed while the value does not persist. Clicking the pin toggles it, as does Alt-P while the component has the focus. The pin shows only while the panel can insert, since a persisted value applies when a new entity is started. The choices are stored with the panel preferences. [all()](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.PersistToggle.html#all()) gives every field a toggle, removing an attribute from the set opting its field out, and setting [EditorComponents.PERSIST_TOGGLE](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.html#PERSIST_TOGGLE) does the same for every panel.
+Which values carry over to the next entity, their [persist()](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityEditor.EditorValue.html#persist()) state, can depend on how the user enters the data, grouped by a date one day and by some other value the next. The [persistToggle()](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.html#persistToggle()) set of the edit panel components lets the user choose, for the attributes it contains. A detail editor’s attributes go in the set of its own components, **components().detail().get()**. A pin following the caption of the component’s label shows the state, dimmed while the value does not persist. Clicking the pin toggles it, as does Alt-P while the component has the focus. The pin shows only while the panel can insert, since a persisted value applies when a new entity is started. The choices are stored with the panel preferences. [all()](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.PersistToggle.html#all()) gives every field a toggle, removing an attribute from the set opting its field out, and setting [EditorComponents.PERSIST_TOGGLE](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EditorComponents.html#PERSIST_TOGGLE) does the same for every panel.
 
 ``` java
     class TrackEditPanel extends EntityEditPanel {
@@ -5845,9 +5933,9 @@ EntityEditPanel can include detail panels for master-detail relationships:
 
 ##### <a href="#_merging_a_modified_entity" class="anchor"></a>Merging a modified entity
 
-With optimistic locking, an update fails with an [EntityModifiedException](https://codion.is/doc/0.18.96/api/is.codion.framework.db/is/codion/framework/db/exception/EntityModifiedException.html) when someone else has modified the entity since it was loaded. Rather than only displaying the error, the edit panel offers to merge the two versions.
+With optimistic locking, an update fails with an [EntityModifiedException](https://codion.is/doc/0.18.97/api/is.codion.framework.db/is/codion/framework/db/exception/EntityModifiedException.html) when someone else has modified the entity since it was loaded. Rather than only displaying the error, the edit panel offers to merge the two versions.
 
-It selects the entity as it now is, and displays the two versions in an [EntityMergePanel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityMergePanel.html), with a row for each attribute whose values differ:
+It selects the entity as it now is, and displays the two versions in an [EntityMergePanel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityMergePanel.html), with a row for each attribute whose values differ:
 
 - **Changed** tells which version changed the value since the entity was loaded, and **Original** shows the value as loaded.
 
@@ -5869,7 +5957,7 @@ The dialog offers three choices:
 
 Where the entity has been deleted by now, or the update failed on another entity, one of a detail editor for example, the error is displayed.
 
-Merging is enabled by default. It can be turned off globally via [EntityEditPanel.Config.MERGE_MODIFIED](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.Config.html#MERGE_MODIFIED), or for a single panel:
+Merging is enabled by default. It can be turned off globally via [EntityEditPanel.Config.MERGE_MODIFIED](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.Config.html#MERGE_MODIFIED), or for a single panel:
 
 ``` java
     class TrackEditPanel extends EntityEditPanel {
@@ -5885,11 +5973,11 @@ Merging is enabled by default. It can be turned off globally via [EntityEditPane
     }
 ```
 
-To handle the exception differently, override [onEntityModifiedException()](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.html#onEntityModifiedException(is.codion.framework.db.exception.EntityModifiedException)).
+To handle the exception differently, override [onEntityModifiedException()](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.html#onEntityModifiedException(is.codion.framework.db.exception.EntityModifiedException)).
 
 ###### <a href="#_entitymerge" class="anchor"></a>EntityMerge
 
-The merge itself is an [EntityMerge](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityMerge.html), which can be used on its own to merge any two versions of an entity, a sync conflict for example.
+The merge itself is an [EntityMerge](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityMerge.html), which can be used on its own to merge any two versions of an entity, a sync conflict for example.
 
 - Without a base, it isn’t known which version changed a value, so nothing is pre-selected.
 
@@ -5923,11 +6011,11 @@ The merge itself is an [EntityMerge](https://codion.is/doc/0.18.96/api/is.codion
 
 ##### <a href="#_custom_actions" class="anchor"></a>Custom actions
 
-The action mechanism used throughout the Codion framework is based on the [Control](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/control/Control.html) class and its subclasses and the [Controls](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/control/Controls.html) class which represents a collection of controls.
+The action mechanism used throughout the Codion framework is based on the [Control](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/control/Control.html) class and its subclasses and the [Controls](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/control/Controls.html) class which represents a collection of controls.
 
 ##### <a href="#_edit_query_inspector" class="anchor"></a>Query Inspector
 
-An **Editor Inspector** can be enabled globally via the [EntityEditPanel.Config.INCLUDE_INSPECTOR](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.Config.html#INCLUDE_INSPECTOR) configuration value or for a single panel via the panel configuration.
+An **Editor Inspector** can be enabled globally via the [EntityEditPanel.Config.INCLUDE_INSPECTOR](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.Config.html#INCLUDE_INSPECTOR) configuration value or for a single panel via the panel configuration.
 
 The inspector displays the editor state — values, modified/valid flags, validation messages — along with the INSERT and UPDATE queries the current state would produce, dynamically updated. See [Development tools](#_development_tools).
 
@@ -5939,11 +6027,11 @@ The inspector can be opened using the CTRL-ALT-R keyboard shortcut, when the edi
 
 #### <a href="#_entitytablepanel" class="anchor"></a>1.3.3. EntityTablePanel
 
-The [EntityTablePanel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.html) provides a table view of entities: a searchable, filterable, sortable grid with a toolbar, a popup menu, in-table editing, a summary panel and a status bar — all driven by an underlying [EntityTableModel](#_entitytablemodel).
+The [EntityTablePanel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.html) provides a table view of entities: a searchable, filterable, sortable grid with a toolbar, a popup menu, in-table editing, a summary panel and a status bar — all driven by an underlying [EntityTableModel](#_entitytablemodel).
 
 ##### <a href="#_configuration" class="anchor"></a>Configuration
 
-Each panel is configured via a [Config](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.Config.html) instance, supplied to the constructor. Most configuration values also exist as system properties, configuring the default for all table panels in an application — **Config.INCLUDE_FILTERS**, **Config.INCLUDE_EXPORT** and company — with the per-panel configuration overriding the default.
+Each panel is configured via a [Config](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.Config.html) instance, supplied to the constructor. Most configuration values also exist as system properties, configuring the default for all table panels in an application — **Config.INCLUDE_FILTERS**, **Config.INCLUDE_EXPORT** and company — with the per-panel configuration overriding the default.
 
 ``` java
 public InvoiceTablePanel(SwingEntityTableModel tableModel) {
@@ -5998,7 +6086,7 @@ A custom edit component for a foreign key, here a track selector used when editi
 
 ##### <a href="#_custom_controls" class="anchor"></a>Custom controls
 
-The panel’s controls — refresh, add, edit, delete, print and the rest — are identified by [ControlKeys](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.ControlKeys.html). Overriding **setupControls()** is the idiomatic place to assign custom controls to standard keys; a control assigned to a standard key appears wherever that key is used — popup menu, toolbar, keyboard shortcut.
+The panel’s controls — refresh, add, edit, delete, print and the rest — are identified by [ControlKeys](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.ControlKeys.html). Overriding **setupControls()** is the idiomatic place to assign custom controls to standard keys; a control assigned to a standard key appears wherever that key is used — popup menu, toolbar, keyboard shortcut.
 
 ``` java
 @Override
@@ -6076,17 +6164,17 @@ public class CustomerTablePanel extends EntityTablePanel {
 
 The panel above the table provides query **conditions** — what is fetched from the database — while **filters** narrow down what is shown, without a round trip. The condition panel has three views: **HIDDEN**, **SIMPLE** (a single row of fields) and **ADVANCED** (operators and bounds per column), toggled via the toolbar or CTRL-ALT-S, with CTRL-S moving focus to a condition field. The initial view and a custom condition panel implementation are configurable — see the **conditionPanel()** and **conditionView()** calls in the invoice panel configuration [above](#_configuration), where a custom condition panel provides invoice-specific search fields.
 
-The **IN** and **NOT IN** operators collect their values through a [MultiInput](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/multi/MultiInput.html), one at a time or several at once. A search field offers several in its selection dialog, see [Collecting Entities](#_collecting_entities), while ALT-INSERT in a combo box displays the values not yet collected in a selection dialog. A custom condition panel wrapping a component with a known set of values provides them via [MultiInput.Builder.selector()](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/multi/MultiInput.Builder.html#selector(java.util.function.Supplier)).
+The **IN** and **NOT IN** operators collect their values through a [MultiInput](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/multi/MultiInput.html), one at a time or several at once. A search field offers several in its selection dialog, see [Collecting Entities](#_collecting_entities), while ALT-INSERT in a combo box displays the values not yet collected in a selection dialog. A custom condition panel wrapping a component with a known set of values provides them via [MultiInput.Builder.selector()](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/multi/MultiInput.Builder.html#selector(java.util.function.Supplier)).
 
 Filter panels are excluded by default and included via **Config.INCLUDE_FILTERS** (globally) or **includeFilters()** (per panel).
 
 ##### <a href="#_exporting_data" class="anchor"></a>Exporting data
 
-A configurable denormalized data export tool — including attributes of referenced entities via foreign key traversal — can be included in the EntityTablePanel **Copy** table popup submenu, via the [EntityTablePanel.Config.INCLUDE_EXPORT](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.Config.html#INCLUDE_EXPORT) configuration value or the panel configuration. See [Exporting data](#_table_export).
+A configurable denormalized data export tool — including attributes of referenced entities via foreign key traversal — can be included in the EntityTablePanel **Copy** table popup submenu, via the [EntityTablePanel.Config.INCLUDE_EXPORT](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.Config.html#INCLUDE_EXPORT) configuration value or the panel configuration. See [Exporting data](#_table_export).
 
 ##### <a href="#_table_query_inspector" class="anchor"></a>Query Inspector
 
-A **Query Inspector** can be enabled globally via the [EntityTablePanel.Config.INCLUDE_INSPECTOR](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.Config.html#INCLUDE_INSPECTOR) configuration value or for a single panel via the panel configuration.
+A **Query Inspector** can be enabled globally via the [EntityTablePanel.Config.INCLUDE_INSPECTOR](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.Config.html#INCLUDE_INSPECTOR) configuration value or for a single panel via the panel configuration.
 
 The **Query Inspector** displays the SELECT query, dynamically updated according to the underlying query conditions.
 
@@ -6098,7 +6186,7 @@ The **Query Inspector** can be opened using the CTRL-ALT-Q keyboard shortcut, wh
 
 ##### <a href="#_keyboard_shortcuts" class="anchor"></a>Keyboard shortcuts
 
-Each [ControlKey](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.ControlKeys.html) carries its default keystroke — INSERT adds a new row, CTRL-INSERT edits the selected row, SHIFT-INSERT edits a single value for the selection, DELETE deletes the selection. A default keystroke can be modified before the panels are created, typically during application startup — here a CTRL modifier is added to the DELETE shortcut, application-wide:
+Each [ControlKey](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.ControlKeys.html) carries its default keystroke — INSERT adds a new row, CTRL-INSERT edits the selected row, SHIFT-INSERT edits a single value for the selection, DELETE deletes the selection. A default keystroke can be modified before the panels are created, typically during application startup — here a CTRL modifier is added to the DELETE shortcut, application-wide:
 
 ``` java
 // Add a CTRL modifier to the DELETE key shortcut for table panels
@@ -6108,7 +6196,7 @@ EntityTablePanel.ControlKeys.DELETE.defaultKeystroke().update(keyStroke ->
 
 #### <a href="#_table_export" class="anchor"></a>1.3.4. Exporting data
 
-The table export tool produces denormalized, tab-separated output from the rows of an [EntityTablePanel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.html) — to the clipboard or to a file — and is available via **Export…​** in the table popup menu.
+The table export tool produces denormalized, tab-separated output from the rows of an [EntityTablePanel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.html) — to the clipboard or to a file — and is available via **Export…​** in the table popup menu.
 
 What sets it apart from a plain copy is **foreign key traversal**: the export dialog presents the entity’s attributes as a tree, where each foreign key expands into the attributes of the referenced entity, recursively. Including **Track → Album → Artist → Name** exports the artist name as a column alongside the track’s own attributes — denormalized flat output from normalized data, without writing a query.
 
@@ -6134,17 +6222,17 @@ An export configuration — the included attributes and their order — can be *
 
 ##### <a href="#_enabling" class="anchor"></a>Enabling
 
-The export tool is excluded by default, and enabled globally via the [EntityTablePanel.Config.INCLUDE_EXPORT](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.Config.html#INCLUDE_EXPORT) configuration value or per panel:
+The export tool is excluded by default, and enabled globally via the [EntityTablePanel.Config.INCLUDE_EXPORT](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.Config.html#INCLUDE_EXPORT) configuration value or per panel:
 
 ``` java
 EntityTablePanel.Config.INCLUDE_EXPORT.set(true);
 ```
 
-The underlying model, [EntityExport](https://codion.is/doc/0.18.96/api/is.codion.framework.model/is/codion/framework/model/EntityExport.html), is UI-independent and can be used to produce the same output programmatically.
+The underlying model, [EntityExport](https://codion.is/doc/0.18.97/api/is.codion.framework.model/is/codion/framework/model/EntityExport.html), is UI-independent and can be used to produce the same output programmatically.
 
 #### <a href="#_entitypanel_builder" class="anchor"></a>1.3.5. EntityPanel.Builder
 
-Use the [EntityPanel.Builder](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityPanel.Builder.html) class to specify a EntityPanel class configuration, for panels that should not be initialized until used, such the lookup table panels.
+Use the [EntityPanel.Builder](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityPanel.Builder.html) class to specify a EntityPanel class configuration, for panels that should not be initialized until used, such the lookup table panels.
 
 ``` java
   private static List<EntityPanel.Builder> createLookupPanelBuilders() {
@@ -6164,7 +6252,7 @@ Use the [EntityPanel.Builder](https://codion.is/doc/0.18.96/api/is.codion.swing.
 
 #### <a href="#_entityapplicationpanel" class="anchor"></a>1.3.6. EntityApplicationPanel
 
-The [EntityApplicationPanel](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityApplicationPanel.html) class serves as the main application UI. When extending this class you must provide a constructor with a single application model parameter, as seen below.
+The [EntityApplicationPanel](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityApplicationPanel.html) class serves as the main application UI. When extending this class you must provide a constructor with a single application model parameter, as seen below.
 
 The constructor takes the application’s root entity panels, and optionally a set of **lookup panel** builders: panels for supporting entities — lookup and reference data — which appear in the application’s **Lookup** menu and open on demand, in their own windows, rather than occupying a tab.
 
@@ -6221,7 +6309,7 @@ public class StoreApplicationPanel extends EntityApplicationPanel<StoreApplicati
 
 ##### <a href="#_starting_the_application" class="anchor"></a>Starting the application
 
-An application is assembled and started with the [EntityApplication](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityApplication.html) builder, which handles the startup sequence: look and feel, login (unless a user is provided), connection, application model and panel construction, and the main frame. The **main** method is also the natural place to configure framework defaults — configuration values apply to every panel created after them. The Chinook demo exercises a good portion of the configuration surface:
+An application is assembled and started with the [EntityApplication](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityApplication.html) builder, which handles the startup sequence: look and feel, login (unless a user is provided), connection, application model and panel construction, and the main frame. The **main** method is also the natural place to configure framework defaults — configuration values apply to every panel created after them. The Chinook demo exercises a good portion of the configuration surface:
 
 ``` java
 public static void main(String[] args) throws CancelException {
@@ -6275,11 +6363,11 @@ public static void main(String[] args) throws CancelException {
 
 ##### <a href="#_layout" class="anchor"></a>Layout
 
-The root entity panels are laid out by an [ApplicationLayout](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityApplicationPanel.ApplicationLayout.html) — by default a [TabbedApplicationLayout](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/TabbedApplicationLayout.html), one tab per root panel, initialized lazily as they are first displayed. Supply a custom layout via the **EntityApplicationPanel** constructor to arrange the root panels differently.
+The root entity panels are laid out by an [ApplicationLayout](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityApplicationPanel.ApplicationLayout.html) — by default a [TabbedApplicationLayout](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/TabbedApplicationLayout.html), one tab per root panel, initialized lazily as they are first displayed. Supply a custom layout via the **EntityApplicationPanel** constructor to arrange the root panels differently.
 
 ##### <a href="#_main_menu" class="anchor"></a>Main menu
 
-The main menu, **File**, **View**, **Tools**, **Lookup** and **Help**, is configured via **configureMainMenu()**, in the constructor. Each menu and the controls in them are identified by the [EntityApplicationPanel.ControlKeys](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityApplicationPanel.ControlKeys.html), so a control is added to a menu, after or before another, or a menu after another, without restating the defaults. A menu left empty, such as the **Tools** menu by default, is left out.
+The main menu, **File**, **View**, **Tools**, **Lookup** and **Help**, is configured via **configureMainMenu()**, in the constructor. Each menu and the controls in them are identified by the [EntityApplicationPanel.ControlKeys](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityApplicationPanel.ControlKeys.html), so a control is added to a menu, after or before another, or a menu after another, without restating the defaults. A menu left empty, such as the **Tools** menu by default, is left out.
 
 ``` java
 configureMainMenu(layout -> layout
@@ -6316,7 +6404,7 @@ Note
 </tbody>
 </table>
 
-Application **SQL Tracing** can be enabled via the [EntityApplicationPanel.SQL_TRACING](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityApplicationPanel.html#SQL_TRACING) configuration value.
+Application **SQL Tracing** can be enabled via the [EntityApplicationPanel.SQL_TRACING](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityApplicationPanel.html#SQL_TRACING) configuration value.
 
 This configures the underlying EntityConnection to trace its queries and adds a **SQL Trace** item under **Help** → **Log** main menu, with actions to enable tracing and view the trace log.
 
@@ -6328,15 +6416,15 @@ EntityApplicationPanel.SQL_TRACING.set(true);
 
 ##### <a href="#_examples_7" class="anchor"></a>Examples
 
-- [Employees application panel](https://codion.is/doc/0.18.96/tutorials/employees/employees.html#_main_application_panel)
+- [Employees application panel](https://codion.is/doc/0.18.97/tutorials/employees/employees.html#_main_application_panel)
 
-- [Chinook application panel](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_chinookapppanel)
+- [Chinook application panel](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_chinookapppanel)
 
-- [Petstore application panel](https://codion.is/doc/0.18.96/tutorials/petstore/petstore.html#_main_application_panel)
+- [Petstore application panel](https://codion.is/doc/0.18.97/tutorials/petstore/petstore.html#_main_application_panel)
 
 #### <a href="#_entitysearchfield" class="anchor"></a>1.3.7. EntitySearchField
 
-The [EntitySearchField](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/component/EntitySearchField.html) is a powerful UI component for entity selection through text-based searching. It extends `HintTextField` and provides a search interface that triggers on ENTER key, displaying results based on the configured search criteria.
+The [EntitySearchField](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/component/EntitySearchField.html) is a powerful UI component for entity selection through text-based searching. It extends `HintTextField` and provides a search interface that triggers on ENTER key, displaying results based on the configured search criteria.
 
 ##### <a href="#_overview_5" class="anchor"></a>Overview
 
@@ -6393,7 +6481,7 @@ The search field operates as follows:
 
 ###### <a href="#_collecting_entities" class="anchor"></a>Collecting Entities
 
-To collect entities, wrap the search field in a [MultiInput](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/multi/MultiInput.html), as the table condition panel does for the IN operator of a foreign key condition. The button beside the field shows how many entities have been collected, and opens a list of them, where DELETE removes the selected ones.
+To collect entities, wrap the search field in a [MultiInput](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/multi/MultiInput.html), as the table condition panel does for the IN operator of a foreign key condition. The button beside the field shows how many entities have been collected, and opens a list of them, where DELETE removes the selected ones.
 
 The selection dialog then allows several entities to be selected, CTRL-A selecting all of them:
 
@@ -6401,7 +6489,7 @@ The selection dialog then allows several entities to be selected, CTRL-A selecti
 
 - **Several entities** are added right away, clearing the field for the next search
 
-This goes for the selectors based on `listSelector()` and `tableSelector()`, customized or not, whereas a `Selector` implemented from scratch selects a single entity. The search field supplies several entities at a time via [MultiInput.MultiValueSource](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/multi/MultiInput.MultiValueSource.html), which the value of any wrapped component can implement.
+This goes for the selectors based on `listSelector()` and `tableSelector()`, customized or not, whereas a `Selector` implemented from scratch selects a single entity. The search field supplies several entities at a time via [MultiInput.MultiValueSource](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/multi/MultiInput.MultiValueSource.html), which the value of any wrapped component can implement.
 
 Collecting customers for a condition
 
@@ -6577,7 +6665,7 @@ Table 2. EntitySearchField Configuration
 
 Codion uses a plugin oriented approach to report viewing and provides an implementation for [JasperReports](https://github.com/TIBCOSoftware/jasperreports).
 
-With the Codion JasperReports plugin you can either design your report based on an SQL query in which case you use the JRReport class, which facilitates the report being filled using the active database connection, or you can design your report around the JRDataSource implementation provided by the [JasperReportsDataSource](https://codion.is/doc/0.18.96/api/is.codion.plugin.jasperreports/is/codion/plugin/jasperreports/JasperReportsDataSource.html) class, which is constructed around an iterator.
+With the Codion JasperReports plugin you can either design your report based on an SQL query in which case you use the JRReport class, which facilitates the report being filled using the active database connection, or you can design your report around the JRDataSource implementation provided by the [JasperReportsDataSource](https://codion.is/doc/0.18.97/api/is.codion.plugin.jasperreports/is/codion/plugin/jasperreports/JasperReportsDataSource.html) class, which is constructed around an iterator.
 
 ##### <a href="#_jdbc_reports" class="anchor"></a>JDBC Reports
 
@@ -6621,7 +6709,7 @@ public class CustomerTablePanel extends EntityTablePanel {
 
 ##### <a href="#_export" class="anchor"></a>Export
 
-A report fills to a **JasperPrint** by default, which the receiver needs JasperReports on its classpath to read. Wrapping the report in an export via [JasperReports.export()](https://codion.is/doc/0.18.96/api/is.codion.plugin.jasperreports/is/codion/plugin/jasperreports/JasperReports.html) changes what filling it produces, a **PDF** for example, in which case nothing of JasperReports reaches the receiver.
+A report fills to a **JasperPrint** by default, which the receiver needs JasperReports on its classpath to read. Wrapping the report in an export via [JasperReports.export()](https://codion.is/doc/0.18.97/api/is.codion.plugin.jasperreports/is/codion/plugin/jasperreports/JasperReports.html) changes what filling it produces, a **PDF** for example, in which case nothing of JasperReports reaches the receiver.
 
 The export runs wherever the report is filled, which for a remote connection is on the server, so only the exported document crosses the wire. This is what makes reports available to a client which can not host the reporting engine, an Android or a web client for example.
 
@@ -6654,7 +6742,7 @@ JasperPrint print = connection.report(Customer.REPORT, reportParameters);
 byte[] pdf = connection.report(Customer.PDF_REPORT, reportParameters);
 ```
 
-[JRExport](https://codion.is/doc/0.18.96/api/is.codion.plugin.jasperreports/is/codion/plugin/jasperreports/JRExport.html) provides **PRINT**, **PDF** and **XML**, any other JasperReports exporter being a lambda.
+[JRExport](https://codion.is/doc/0.18.97/api/is.codion.plugin.jasperreports/is/codion/plugin/jasperreports/JRExport.html) provides **PRINT**, **PDF** and **XML**, any other JasperReports exporter being a lambda.
 
 <table>
 <colgroup>
@@ -6698,11 +6786,11 @@ A report registered in the domain, on the other hand, is filled with the connect
 
 ##### <a href="#_examples_8" class="anchor"></a>Examples
 
-- [Employees UI layer](https://codion.is/doc/0.18.96/tutorials/employees/employees.html#_ui)
+- [Employees UI layer](https://codion.is/doc/0.18.97/tutorials/employees/employees.html#_ui)
 
-- [Chinook UI layer](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_chinook_tutorial)
+- [Chinook UI layer](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_chinook_tutorial)
 
-- [World UI layer](https://codion.is/doc/0.18.96/tutorials/world/world.html#_ui)
+- [World UI layer](https://codion.is/doc/0.18.97/tutorials/world/world.html#_ui)
 
 #### <a href="#_client_keyboard_shortcuts" class="anchor"></a>1.3.9. Keyboard shortcuts
 
@@ -6710,7 +6798,7 @@ Codion applications are keyboard-first: every panel, control and navigation acti
 
 ##### <a href="#_controlkeys" class="anchor"></a>ControlKeys
 
-Each UI class declares its controls in a **ControlKeys** class — [EntityTablePanel.ControlKeys](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.ControlKeys.html), [EntityEditPanel.ControlKeys](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.ControlKeys.html), [EntityPanel.ControlKeys](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityPanel.ControlKeys.html) — where each key identifies a control and carries its default keystroke. The javadoc of each **ControlKeys** class is the authoritative shortcut listing for that component.
+Each UI class declares its controls in a **ControlKeys** class — [EntityTablePanel.ControlKeys](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.ControlKeys.html), [EntityEditPanel.ControlKeys](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityEditPanel.ControlKeys.html), [EntityPanel.ControlKeys](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityPanel.ControlKeys.html) — where each key identifies a control and carries its default keystroke. The javadoc of each **ControlKeys** class is the authoritative shortcut listing for that component.
 
 Keystrokes are configurable at two levels:
 
@@ -6732,7 +6820,7 @@ new EntityTablePanel(tableModel, config ->
 
 ##### <a href="#_custom_key_bindings" class="anchor"></a>Custom key bindings
 
-For key bindings beyond the built-in controls, the [KeyEvents](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/key/KeyEvents.html) builder associates keystrokes with actions on any component — see the [KeyBinding tutorial](https://codion.is/doc/0.18.96/tutorials/keybinding.html#_keybinding_tutorial) for a complete example.
+For key bindings beyond the built-in controls, the [KeyEvents](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/key/KeyEvents.html) builder associates keystrokes with actions on any component — see the [KeyBinding tutorial](https://codion.is/doc/0.18.97/tutorials/keybinding.html#_keybinding_tutorial) for a complete example.
 
 ##### <a href="#_the_essentials" class="anchor"></a>The essentials
 
@@ -6769,7 +6857,7 @@ The framework ships a set of inspection tools for looking **into** a running app
 
 Displays the selected entity as a navigable tree: every attribute with its type and value, original values for modified attributes, and foreign key references expandable into the referenced entity’s tree — the fastest way to answer "what is **actually** in this row".
 
-Included by default in every table panel, on CTRL-ALT-V; excluded via [EntityTablePanel.Config.INCLUDE_ENTITY_VIEWER](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.Config.html#INCLUDE_ENTITY_VIEWER).
+Included by default in every table panel, on CTRL-ALT-V; excluded via [EntityTablePanel.Config.INCLUDE_ENTITY_VIEWER](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/EntityTablePanel.Config.html#INCLUDE_ENTITY_VIEWER).
 
 ##### <a href="#_query_inspector" class="anchor"></a>Query inspector
 
@@ -6803,7 +6891,7 @@ EntityEditPanel.Config.INCLUDE_INSPECTOR.set(true);
 
 ##### <a href="#_dependencies_viewer" class="anchor"></a>Dependencies viewer
 
-Displays the entities **depending on** the selected rows — the incoming foreign key references — as a tabbed pane of table panels, one per dependent entity type, navigable with CTRL-ALT-LEFT/RIGHT. Available from the table popup menu, and shown automatically when a delete fails on a referential integrity constraint, if [ReferentialIntegrityErrorHandling](https://codion.is/doc/0.18.96/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/ReferentialIntegrityErrorHandling.html) is set to **DEPENDENCIES**.
+Displays the entities **depending on** the selected rows — the incoming foreign key references — as a tabbed pane of table panels, one per dependent entity type, navigable with CTRL-ALT-LEFT/RIGHT. Available from the table popup menu, and shown automatically when a delete fails on a referential integrity constraint, if [ReferentialIntegrityErrorHandling](https://codion.is/doc/0.18.97/api/is.codion.swing.framework.ui/is/codion/swing/framework/ui/ReferentialIntegrityErrorHandling.html) is set to **DEPENDENCIES**.
 
 ##### <a href="#_sql_tracing_2" class="anchor"></a>SQL tracing
 
@@ -6841,16 +6929,16 @@ The generated code uses the same patterns as hand-written Codion domain models, 
 
 The generator consists of three layered modules:
 
-[codion-tools-generator-domain](https://codion.is/doc/0.18.96/technical/technical.html#_codion_tools_generator_domain)  
-Code generation engine that uses [Palantir JavaPoet](https://github.com/palantir/javapoet) to produce syntactically correct Java source code, coordinates generation of API interfaces, implementation classes, DTO records, and i18n properties. Uses [codion-framework-domain-db](https://codion.is/doc/0.18.96/technical/technical.html#_codion_framework_domain_db) for schema instrospection
+[codion-tools-generator-domain](https://codion.is/doc/0.18.97/technical/technical.html#_codion_tools_generator_domain)  
+Code generation engine that uses [Palantir JavaPoet](https://github.com/palantir/javapoet) to produce syntactically correct Java source code, coordinates generation of API interfaces, implementation classes, DTO records, and i18n properties. Uses [codion-framework-domain-db](https://codion.is/doc/0.18.97/technical/technical.html#_codion_framework_domain_db) for schema instrospection
 
-[codion-tools-generator-model](https://codion.is/doc/0.18.96/technical/technical.html#_codion_tools_generator_model)  
+[codion-tools-generator-model](https://codion.is/doc/0.18.97/technical/technical.html#_codion_tools_generator_model)  
 MVC model layer providing which coordinates schema discovery, entity selection, and real-time code preview. Contains FilterTableModels for schema and entity selection with observable state management.
 
-[codion-tools-generator-ui](https://codion.is/doc/0.18.96/technical/technical.html#_codion_tools_generator_ui)  
+[codion-tools-generator-ui](https://codion.is/doc/0.18.97/technical/technical.html#_codion_tools_generator_ui)  
 Swing desktop interface providing schema browser, entity selection, configuration dialogs, and code preview with search.
 
-[codion-tools-generator-cli](https://codion.is/doc/0.18.96/technical/technical.html#_codion_tools_generator_cli)  
+[codion-tools-generator-cli](https://codion.is/doc/0.18.97/technical/technical.html#_codion_tools_generator_cli)  
 Command line interface generating the domain source code for a whole schema, for scripted use, see [Command Line Interface](#_command_line_interface).
 
 ##### <a href="#_project_setup" class="anchor"></a>Project Setup
@@ -7266,7 +7354,7 @@ Tip
 
 ##### <a href="#_command_line_interface" class="anchor"></a>Command Line Interface
 
-The [codion-tools-generator-cli](https://codion.is/doc/0.18.96/technical/technical.html#_codion_tools_generator_cli) module generates the domain source code for a whole schema without the UI, for scripted use, such as regenerating the domain model after a schema migration.
+The [codion-tools-generator-cli](https://codion.is/doc/0.18.97/technical/technical.html#_codion_tools_generator_cli) module generates the domain source code for a whole schema without the UI, for scripted use, such as regenerating the domain model after a schema migration.
 
 Without an output directory the combined source is printed to standard output, with diagnostics on standard error, so it can be piped or redirected.
 
@@ -7561,7 +7649,7 @@ public final class Store extends DomainModel {
 
 ##### <a href="#_schema_introspection" class="anchor"></a>Schema Introspection
 
-The [codion-framework-domain-db](https://codion.is/doc/0.18.96/technical/technical.html#_codion_framework_domain_db) module deals with introspecting database metadata using JDBC `DatabaseMetaData` and applies schema settings to generate appropriate domain model configurations.
+The [codion-framework-domain-db](https://codion.is/doc/0.18.97/technical/technical.html#_codion_framework_domain_db) module deals with introspecting database metadata using JDBC `DatabaseMetaData` and applies schema settings to generate appropriate domain model configurations.
 
 ###### <a href="#_column_mapping" class="anchor"></a>Column Mapping
 
@@ -7648,7 +7736,7 @@ Enable DTO generation for entities that:
 
 - Are frequently transferred between application layers
 
-See [Chinook demo](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_chinook_tutorial)
+See [Chinook demo](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_chinook_tutorial)
 
 ###### <a href="#_dto_structure" class="anchor"></a>DTO Structure
 
@@ -7805,9 +7893,9 @@ Note
 
 ##### <a href="#_test_generation" class="anchor"></a>Test Generation
 
-When test generation is enabled, the generator creates a JUnit test class that extends [DomainTest](https://codion.is/doc/0.18.96/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.html) to verify domain model integrity. The test class includes a test method per entity that exercises full CRUD operations and validates constraints. The test may need further configuration to run successfully.
+When test generation is enabled, the generator creates a JUnit test class that extends [DomainTest](https://codion.is/doc/0.18.97/api/is.codion.framework.domain.test/is/codion/framework/domain/test/DomainTest.html) to verify domain model integrity. The test class includes a test method per entity that exercises full CRUD operations and validates constraints. The test may need further configuration to run successfully.
 
-For further information see [Domain model testing](https://codion.is/doc/0.18.96/manual/manual.html#_domain_unit_testing).
+For further information see [Domain model testing](https://codion.is/doc/0.18.97/manual/manual.html#_domain_unit_testing).
 
 ##### <a href="#_best_practices_3" class="anchor"></a>Best Practices
 
@@ -7896,17 +7984,17 @@ Tip
 
 The generator produces standard Codion domain models. After generation, customize as needed:
 
-- Add [EntityValidator](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityValidator.html) implementations for business rules
+- Add [EntityValidator](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityValidator.html) implementations for business rules
 
-- Define [derived attributes](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/DerivedValue.html) for calculated values
+- Define [derived attributes](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/attribute/DerivedValue.html) for calculated values
 
 - Add denormalized attributes for performance optimization
 
 - Configure foreign key fetch depth with `referenceDepth()`
 
-- Implement custom [toString()](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityFormatter.html) formatters
+- Implement custom [toString()](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/EntityFormatter.html) formatters
 
-- Add [custom condition types](https://codion.is/doc/0.18.96/api/is.codion.framework.domain/is/codion/framework/domain/entity/condition/ConditionType.html) for complex queries
+- Add [custom condition types](https://codion.is/doc/0.18.97/api/is.codion.framework.domain/is/codion/framework/domain/entity/condition/ConditionType.html) for complex queries
 
 <table>
 <colgroup>
@@ -7927,7 +8015,7 @@ Tip
 
 The generator works with any JDBC-compliant database.
 
-Each database requires its appropriate JDBC driver on the runtime classpath. See [Chinook demo](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_chinook_tutorial).
+Each database requires its appropriate JDBC driver on the runtime classpath. See [Chinook demo](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_chinook_tutorial).
 
 <table>
 <colgroup>
@@ -7974,7 +8062,7 @@ Tip
 
 For complete working examples:
 
-- **Configuration**: [Chinook demo](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_chinook_tutorial)
+- **Configuration**: [Chinook demo](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_chinook_tutorial)
 
 - **Generated Code**: `tools/generator/domain/src/test/resources/` (Chinook, World, Petstore)
 
@@ -7982,11 +8070,11 @@ For complete working examples:
 
   <div class="ulist">
 
-  - [Chinook domain model](https://codion.is/doc/0.18.96/tutorials/chinook/chinook.html#_chinook_tutorial)
+  - [Chinook domain model](https://codion.is/doc/0.18.97/tutorials/chinook/chinook.html#_chinook_tutorial)
 
-  - [World domain model](https://codion.is/doc/0.18.96/tutorials/world/world.html#_domain_model)
+  - [World domain model](https://codion.is/doc/0.18.97/tutorials/world/world.html#_domain_model)
 
-  - [Petstore domain model](https://codion.is/doc/0.18.96/tutorials/petstore/petstore.html#_domain_model)
+  - [Petstore domain model](https://codion.is/doc/0.18.97/tutorials/petstore/petstore.html#_domain_model)
 
   </div>
 
@@ -7998,7 +8086,7 @@ The generator produces code that follows the same patterns as these hand-crafted
 
 #### <a href="#_reactive_classes" class="anchor"></a>2.1.1. Reactive classes
 
-Four common classes used throughout the framework are [Event](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/event/Event.html), [Signal](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/signal/Signal.html), [State](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/state/State.html) and [Value](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.html), observed via [Sensor](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/sensor/Sensor.html), [Observer](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/observer/Observer.html) and [ObservableState](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/state/ObservableState.html).
+Four common classes used throughout the framework are [Event](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/event/Event.html), [Signal](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/signal/Signal.html), [State](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/state/State.html) and [Value](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.html), observed via [Sensor](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/sensor/Sensor.html), [Observer](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/observer/Observer.html) and [ObservableState](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/state/ObservableState.html).
 
 <table>
 <colgroup>
@@ -8017,19 +8105,19 @@ Note
 
 ##### <a href="#_event" class="anchor"></a>Events and signals
 
-<img src="https://codion.is/doc/0.18.96/manual/event-diagram.svg" width="710" height="373" alt="event diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/event-diagram.svg" width="710" height="373" alt="event diagram" />
 
 Two kinds of synchronous events are used throughout the framework:
 
-- An [Event](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/event/Event.html) carries no data. It is triggered by calling **run**, which notifies its listeners, [Runnable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Runnable.html) instances added via its [Sensor](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/sensor/Sensor.html).
+- An [Event](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/event/Event.html) carries no data. It is triggered by calling **run**, which notifies its listeners, [Runnable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Runnable.html) instances added via its [Sensor](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/sensor/Sensor.html).
 
-- A [Signal](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/signal/Signal.html) carries data. It is triggered by calling **accept**, which notifies its listeners and its consumers, [Consumer](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Consumer.html) instances receiving the data, added via its [Observer](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/observer/Observer.html).
+- A [Signal](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/signal/Signal.html) carries data. It is triggered by calling **accept**, which notifies its listeners and its consumers, [Consumer](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Consumer.html) instances receiving the data, added via its [Observer](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/observer/Observer.html).
 
 An Observer is a Sensor as well, so anything only interested in the fact that something happened can listen to an event, a signal, a value or a state alike. Listeners and consumers are notified in the order they were added.
 
 Classes typically expose the sensors of their events and the observers of their signals via public accessors. A sensor or an observer can not trigger its event or signal and can be safely passed around.
 
-Events and signals are instantiated via the factory methods [Event.event()](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/event/Event.html#event()) and [Signal.signal()](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/signal/Signal.html#signal()).
+Events and signals are instantiated via the factory methods [Event.event()](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/event/Event.html#event()) and [Signal.signal()](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/signal/Signal.html#signal()).
 
 ``` java
 // an event, without data
@@ -8075,7 +8163,7 @@ signal.addConsumer(System.out::println);
 
 ##### <a href="#_observer" class="anchor"></a>Observer
 
-The **Observer** class provides a way to add conditional listeners via [Observer.when()](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/observer/Observer.html#when(java.lang.Object)).
+The **Observer** class provides a way to add conditional listeners via [Observer.when()](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/observer/Observer.html#when(java.lang.Object)).
 
 ``` java
 private void observer() {
@@ -8108,11 +8196,11 @@ private void observer() {
 
 ##### <a href="#_value" class="anchor"></a>Value
 
-<img src="https://codion.is/doc/0.18.96/manual/value-diagram.svg" width="392" height="576" alt="value diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/value-diagram.svg" width="392" height="576" alt="value diagram" />
 
-A [Value](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.html) wraps a value and provides a change observer.
+A [Value](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.html) wraps a value and provides a change observer.
 
-Values are instantiated via factory methods in the [Value](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.html) class.
+Values are instantiated via factory methods in the [Value](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.html) class.
 
 Values can be linked so that changes in one are reflected in the other.
 
@@ -8197,7 +8285,7 @@ System.out.println(value.get());// output: 3
 
 ###### <a href="#_notification_strategies" class="anchor"></a>Notification strategies
 
-By default, listeners are notified only when a value actually changes ([Notify.CHANGED](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.Notify.html)) — setting a value equal to the current one is a no-op. **Notify.SET** notifies on every set, whether the value changed or not.
+By default, listeners are notified only when a value actually changes ([Notify.CHANGED](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.Notify.html)) — setting a value equal to the current one is a no-op. **Notify.SET** notifies on every set, whether the value changed or not.
 
 ``` java
 // CHANGED, the default: listeners are notified
@@ -8261,11 +8349,11 @@ valueList.clear();
 
 ##### <a href="#_state" class="anchor"></a>State
 
-<img src="https://codion.is/doc/0.18.96/manual/state-diagram.svg" width="443" height="138" alt="state diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/state-diagram.svg" width="443" height="138" alt="state diagram" />
 
-The [State](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/state/State.html) class encapsulates a boolean state and provides read only access and a change observer via [ObservableState](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/state/ObservableState.html).
+The [State](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/state/State.html) class encapsulates a boolean state and provides read only access and a change observer via [ObservableState](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/state/ObservableState.html).
 
-States are instantiated via factory methods in the [State](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/state/State.html) class.
+States are instantiated via factory methods in the [State](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/state/State.html) class.
 
 ``` java
 // a boolean state, false by default
@@ -8403,7 +8491,7 @@ Note
 
 ###### <a href="#_state_group" class="anchor"></a>State groups
 
-A [State.Group](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/state/State.Group.html) ensures that at most a single member state is active at a time — radio button semantics:
+A [State.Group](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/state/State.Group.html) ensures that at most a single member state is active at a time — radio button semantics:
 
 ``` java
 // a state group ensures that only a single
@@ -8457,7 +8545,7 @@ Core JDBC related classes.
 
 #### <a href="#_database" class="anchor"></a>2.2.1. Database
 
-The [Database](https://codion.is/doc/0.18.96/api/is.codion.common.db/is/codion/common/db/database/Database.html) class represents a DBMS instance and provides connections to that instance.
+The [Database](https://codion.is/doc/0.18.97/api/is.codion.common.db/is/codion/common/db/database/Database.html) class represents a DBMS instance and provides connections to that instance.
 
 There are multiple ways to aquire a Database instance.
 
@@ -8511,7 +8599,7 @@ java.sql.Connection connection = database.createConnection(user);
 
 #### <a href="#_exceptions" class="anchor"></a>2.2.2. Exceptions
 
-A **java.sql.SQLException** is turned into a [DatabaseException](https://codion.is/doc/0.18.96/api/is.codion.common.db/is/codion/common/db/exception/DatabaseException.html) by **Database.exception()**. The DBMS modules recognize the most common errors, each represented by an [ErrorType](https://codion.is/doc/0.18.96/api/is.codion.common.db/is/codion/common/db/exception/ErrorType.html), a unique constraint violation, a missing value or a locked row for example. Some error types have their own exception class, **UniqueConstraintException**, **ReferentialIntegrityException**, **QueryTimeoutException** and **AuthenticationException**, the others result in a plain **DatabaseException**.
+A **java.sql.SQLException** is turned into a [DatabaseException](https://codion.is/doc/0.18.97/api/is.codion.common.db/is/codion/common/db/exception/DatabaseException.html) by **Database.exception()**. The DBMS modules recognize the most common errors, each represented by an [ErrorType](https://codion.is/doc/0.18.97/api/is.codion.common.db/is/codion/common/db/exception/ErrorType.html), a unique constraint violation, a missing value or a locked row for example. Some error types have their own exception class, **UniqueConstraintException**, **ReferentialIntegrityException**, **QueryTimeoutException** and **AuthenticationException**, the others result in a plain **DatabaseException**.
 
 An exception based on an error type does not carry a message, it carries the error type along with the detail provided by the database, if any, usually the name of the constraint, column or table involved, see **errorType()** and **detail()**. The message, a user-friendly description of the error type followed by the detail, is put together each time it is read. An exception travelling from a server to a client thereby presents its message in the language of the client, regardless of the language of the server.
 
@@ -8523,7 +8611,7 @@ An error the DBMS module does not recognize results in a **DatabaseException** w
 
 #### <a href="#_file_preferences" class="anchor"></a>2.3.1. File Preferences
 
-[FilePreferences.filePreferences(String)](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/preferences/FilePreferences.html#filePreferences(java.lang.String)) provides a file-based implementation of the Java Preferences API that removes the restrictive length limitations of the default implementation.
+[FilePreferences.filePreferences(String)](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/preferences/FilePreferences.html#filePreferences(java.lang.String)) provides a file-based implementation of the Java Preferences API that removes the restrictive length limitations of the default implementation.
 
 ##### <a href="#_motivation" class="anchor"></a>Motivation
 
@@ -8704,7 +8792,7 @@ A file that is not valid JSON is copied to `{filename}.json.corrupt.{timestamp}`
 
 ### <a href="#_progressworker" class="anchor"></a>2.4. ProgressWorker
 
-[ProgressWorker](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.html) provides a fluent API for constructing background task workers for a variety of task types.
+[ProgressWorker](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.html) provides a fluent API for constructing background task workers for a variety of task types.
 
 <table>
 <colgroup>
@@ -8721,7 +8809,7 @@ Note
 </tbody>
 </table>
 
-#### <a href="#_task" class="anchor"></a>2.4.1. [Task](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.Task.html)
+#### <a href="#_task" class="anchor"></a>2.4.1. [Task](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.Task.html)
 
 ``` java
 // A non-progress aware task, producing no result
@@ -8738,7 +8826,7 @@ ProgressWorker.builder()
         .execute();
 ```
 
-#### <a href="#_taskhandler" class="anchor"></a>2.4.2. [TaskHandler](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.TaskHandler.html)
+#### <a href="#_taskhandler" class="anchor"></a>2.4.2. [TaskHandler](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.TaskHandler.html)
 
 ``` java
 // TaskHandler encapsulates the task and its handlers in a single class.
@@ -8770,7 +8858,7 @@ ProgressWorker.builder()
         .execute();
 ```
 
-#### <a href="#_resulttask" class="anchor"></a>2.4.3. [ResultTask](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.ResultTask.html)
+#### <a href="#_resulttask" class="anchor"></a>2.4.3. [ResultTask](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.ResultTask.html)
 
 ``` java
 // A non-progress aware task, producing a result
@@ -8790,7 +8878,7 @@ ProgressWorker.builder()
         .execute();
 ```
 
-#### <a href="#_resulttaskhandler" class="anchor"></a>2.4.4. [ResultTaskHandler](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.ResultTaskHandler.html)
+#### <a href="#_resulttaskhandler" class="anchor"></a>2.4.4. [ResultTaskHandler](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.ResultTaskHandler.html)
 
 ``` java
 // ResultTaskHandler encapsulates a result-producing task and its handlers.
@@ -8828,7 +8916,7 @@ ProgressWorker.builder()
         .execute();
 ```
 
-#### <a href="#_progresstask" class="anchor"></a>2.4.5. [ProgressTask](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.ProgressTask.html)
+#### <a href="#_progresstask" class="anchor"></a>2.4.5. [ProgressTask](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.ProgressTask.html)
 
 ``` java
 // A progress aware task, producing no result
@@ -8851,7 +8939,7 @@ ProgressWorker.builder()
         .execute();
 ```
 
-#### <a href="#_progresstaskhandler" class="anchor"></a>2.4.6. [ProgressTaskHandler](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.ProgressTaskHandler.html)
+#### <a href="#_progresstaskhandler" class="anchor"></a>2.4.6. [ProgressTaskHandler](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.ProgressTaskHandler.html)
 
 ``` java
 // ProgressTaskHandler encapsulates a progress-aware task and its handlers.
@@ -8894,7 +8982,7 @@ ProgressWorker.builder()
         .execute();
 ```
 
-#### <a href="#_progressresulttask" class="anchor"></a>2.4.7. [ProgressResultTask](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.ProgressResultTask.html)
+#### <a href="#_progressresulttask" class="anchor"></a>2.4.7. [ProgressResultTask](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/worker/ProgressWorker.ProgressResultTask.html)
 
 ``` java
 // A reusable, cancellable task, producing a result.
@@ -9031,9 +9119,9 @@ static final class DemoProgressResultTask implements ProgressResultTaskHandler<I
 
 ##### <a href="#_filtertablemodel" class="anchor"></a>FilterTableModel
 
-<img src="https://codion.is/doc/0.18.96/manual/filter-table-model-diagram.svg" width="463" height="227" alt="filter table model diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/filter-table-model-diagram.svg" width="463" height="227" alt="filter table model diagram" />
 
-The [SwingFilterTableModel](https://codion.is/doc/0.18.96/api/is.codion.swing.common.model/is/codion/swing/common/model/component/table/SwingFilterTableModel.html) is a table model central to the framework.
+The [SwingFilterTableModel](https://codion.is/doc/0.18.97/api/is.codion.swing.common.model/is/codion/swing/common/model/component/table/SwingFilterTableModel.html) is a table model central to the framework.
 
 ``` java
 // Define a record representing the table rows
@@ -9242,11 +9330,11 @@ What it adds:
 
 - [ProgressWorker](#_progressworker), for performing a task in a background thread, handling the result on the Event Dispatch Thread.
 
-- [FilterTable](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.html), a table with sorting, filtering, searching and selection, based on a typed row and column model.
+- [FilterTable](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.html), a table with sorting, filtering, searching and selection, based on a typed row and column model.
 
 - [Dialogs](#_dialogs), for input, selection, progress, exceptions and more.
 
-- Keyboard navigation throughout, with configurable [key bindings](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/key/KeyEvents.html).
+- Keyboard navigation throughout, with configurable [key bindings](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/key/KeyEvents.html).
 
 #### <a href="#_swing_common_ui_standalone" class="anchor"></a>2.6.1. Using it by itself
 
@@ -9254,7 +9342,7 @@ A single dependency, with the versions managed by the common BOM.
 
 ``` java
 dependencies {
-    implementation(platform("is.codion:codion-common-bom:0.18.96"))
+    implementation(platform("is.codion:codion-common-bom:0.18.97"))
 
     implementation("is.codion:codion-swing-common-ui")
 }
@@ -9295,7 +9383,7 @@ static final class GreeterModel {
 }
 ```
 
-The view builds plain Swing components linked to the model, the factory methods of [Components](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/Components.html) being statically imported. No listeners are added by hand: typing a name enables the button, the button is disabled while the task is running, and the label displays the result when it arrives.
+The view builds plain Swing components linked to the model, the factory methods of [Components](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/Components.html) being statically imported. No listeners are added by hand: typing a name enables the button, the button is disabled while the task is running, and the label displays the result when it arrives.
 
 ``` java
 // The view, plain Swing components, built and bound to the model
@@ -9362,15 +9450,15 @@ private static void start() {
 }
 ```
 
-For a full application built this way, see the [SDKBOY tutorial](https://codion.is/doc/0.18.96/tutorials/sdkboy/sdkboy.html) ([Github](https://github.com/codion-is/sdkboy)), a [SDKMAN](https://sdkman.io) desktop client.
+For a full application built this way, see the [SDKBOY tutorial](https://codion.is/doc/0.18.97/tutorials/sdkboy/sdkboy.html) ([Github](https://github.com/codion-is/sdkboy)), a [SDKMAN](https://sdkman.io) desktop client.
 
 #### <a href="#_table_ui" class="anchor"></a>2.6.2. Table UI
 
 ##### <a href="#_filtertable" class="anchor"></a>FilterTable
 
-<img src="https://codion.is/doc/0.18.96/manual/filter-table-diagram.svg" width="930" height="265" alt="filter table diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/filter-table-diagram.svg" width="930" height="265" alt="filter table diagram" />
 
-The [FilterTable](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.html) is a **JTable** subclass central to the framework.
+The [FilterTable](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.html) is a **JTable** subclass central to the framework.
 
 ``` java
 // See FilterTableModel example
@@ -9411,9 +9499,9 @@ columns.reset();
 
 ###### <a href="#_filtering" class="anchor"></a>Filtering
 
-A **FilterTable** comes with a filter panel, available via [filters()](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.html#filters()), containing a filter component for each column, based on the filters of the underlying table model, see [Filters](#_filters). The filter components keep to the width and position of their columns.
+A **FilterTable** comes with a filter panel, available via [filters()](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.html#filters()), containing a filter component for each column, based on the filters of the underlying table model, see [Filters](#_filters). The filter components keep to the width and position of their columns.
 
-The table displays the filter panel itself when asked to, via [filters(Filters)](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.Builder.html#filters(is.codion.swing.common.ui.component.table.FilterTable.Filters)), above or below the table header. The default is specified via the [FilterTable.FILTERS](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.html#FILTERS) configuration value, **Filters.NONE** unless configured.
+The table displays the filter panel itself when asked to, via [filters(Filters)](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.Builder.html#filters(is.codion.swing.common.ui.component.table.FilterTable.Filters)), above or below the table header. The default is specified via the [FilterTable.FILTERS](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.html#FILTERS) configuration value, **Filters.NONE** unless configured.
 
 ``` java
 SwingFilterTableModel<Person, String> tableModel = createFilterTableModel();
@@ -9449,7 +9537,7 @@ Note
 
 <a href="#_filter_view" class="anchor"></a>Filter view
 
-Whether the filter panel is visible, and in which form, is controlled separately, via the [view()](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/TableConditionPanel.html#view()) value of the filter panel: **HIDDEN**, **SIMPLE**, a single field per column, or **ADVANCED**, adding the operator selection. The initial view is specified via [filterView(ConditionView)](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.Builder.html#filterView(is.codion.swing.common.ui.component.table.ConditionPanel.ConditionView)), **HIDDEN** by default, so a table displaying its filters shows nothing until the view is changed.
+Whether the filter panel is visible, and in which form, is controlled separately, via the [view()](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/TableConditionPanel.html#view()) value of the filter panel: **HIDDEN**, **SIMPLE**, a single field per column, or **ADVANCED**, adding the operator selection. The initial view is specified via [filterView(ConditionView)](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/FilterTable.Builder.html#filterView(is.codion.swing.common.ui.component.table.ConditionPanel.ConditionView)), **HIDDEN** by default, so a table displaying its filters shows nothing until the view is changed.
 
 ``` java
 TableConditionPanel<String> filters = table.filters();
@@ -9476,7 +9564,7 @@ ConditionPanel<?> ageFilterPanel = filters.get(Person.AGE);
 
 <a href="#_filter_controls" class="anchor"></a>Filter controls
 
-The filter panel provides ready-made controls for selecting the view and for clearing the filters, via [controls()](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/TableConditionPanel.html#controls()), suitable for a popup menu or a toolbar. Note that these controls have no caption, copy them in order to add one. You are not limited to these controls, the view being a **Value** you can base your own on, as in the check box example above.
+The filter panel provides ready-made controls for selecting the view and for clearing the filters, via [controls()](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/table/TableConditionPanel.html#controls()), suitable for a popup menu or a toolbar. Note that these controls have no caption, copy them in order to add one. You are not limited to these controls, the view being a **Value** you can base your own on, as in the check box example above.
 
 ``` java
 // Controls for selecting the filter view and clearing the filters.
@@ -9499,7 +9587,7 @@ JPopupMenu popupMenu = Components.menu()
 
 <a href="#_laying_out_the_filter_panel_manually" class="anchor"></a>Laying out the filter panel manually
 
-A position below the table is not available to the table itself, a scroll pane having a column header but no column footer. For that, or any other position, leave the table at **Filters.NONE** and lay out the filter panel yourself, in a scroll pane following the horizontal scrolling of the one containing the table, see [followHorizontal(JScrollPane)](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/scrollpane/ScrollPaneBuilder.html#followHorizontal(javax.swing.JScrollPane)). The following is one way, the table scroll pane leads, the filter panel scrolling the table to the column of a filter component gaining focus.
+A position below the table is not available to the table itself, a scroll pane having a column header but no column footer. For that, or any other position, leave the table at **Filters.NONE** and lay out the filter panel yourself, in a scroll pane following the horizontal scrolling of the one containing the table, see [followHorizontal(JScrollPane)](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/scrollpane/ScrollPaneBuilder.html#followHorizontal(javax.swing.JScrollPane)). The following is one way, the table scroll pane leads, the filter panel scrolling the table to the column of a filter component gaining focus.
 
 ``` java
 FilterTable<Person, String> table =
@@ -9548,13 +9636,13 @@ search.results().next().ifPresent(System.out::println);
 
 ##### <a href="#_filtertree" class="anchor"></a>FilterTree
 
-<img src="https://codion.is/doc/0.18.96/manual/filter-tree-diagram.svg" width="367" height="392" alt="filter tree diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/filter-tree-diagram.svg" width="367" height="392" alt="filter tree diagram" />
 
-The [FilterTree](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/tree/FilterTree.html) is a **JTree** based on a [SwingFilterTreeModel](https://codion.is/doc/0.18.96/api/is.codion.swing.common.model/is/codion/swing/common/model/component/tree/SwingFilterTreeModel.html), the Swing coat of the UI-agnostic [FilterTreeModel](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/component/tree/FilterTreeModel.html).
+The [FilterTree](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/tree/FilterTree.html) is a **JTree** based on a [SwingFilterTreeModel](https://codion.is/doc/0.18.97/api/is.codion.swing.common.model/is/codion/swing/common/model/component/tree/SwingFilterTreeModel.html), the Swing coat of the UI-agnostic [FilterTreeModel](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/component/tree/FilterTreeModel.html).
 
 ###### <a href="#_the_model" class="anchor"></a>The model
 
-A node is identified by its [NodePath](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/component/tree/NodePath.html), the items from the top level down to it, so the same item may appear in several places in a tree. Siblings must be distinct.
+A node is identified by its [NodePath](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/component/tree/NodePath.html), the items from the top level down to it, so the same item may appear in several places in a tree. Siblings must be distinct.
 
 The structure is loaded lazily, the roots supplier providing the top level, and the children function the children of a node, the first time it is expanded. Loading is asynchronous by default, as refreshing a table model is.
 
@@ -9638,7 +9726,7 @@ model.expansion().set(expanded);
 
 ###### <a href="#_selection_4" class="anchor"></a>Selection
 
-The selection is a [TreeSelection](https://codion.is/doc/0.18.96/api/is.codion.common.model/is/codion/common/model/component/tree/TreeSelection.html), a **MultiSelection** over the visible nodes, its items the items of the selected nodes, and the selection model of the tree. Since the same item may appear in several places, selecting an item selects one node holding it, while its paths address particular nodes. Selecting a node hidden below a collapsed ancestor expands the ancestor, and a node not yet loaded is selected once its ancestors have been loaded. A selected node hidden by collapsing an ancestor is replaced by the collapsed ancestor, as a **JTree** does.
+The selection is a [TreeSelection](https://codion.is/doc/0.18.97/api/is.codion.common.model/is/codion/common/model/component/tree/TreeSelection.html), a **MultiSelection** over the visible nodes, its items the items of the selected nodes, and the selection model of the tree. Since the same item may appear in several places, selecting an item selects one node holding it, while its paths address particular nodes. Selecting a node hidden below a collapsed ancestor expands the ancestor, and a node not yet loaded is selected once its ancestors have been loaded. A selected node hidden by collapsing an ancestor is replaced by the collapsed ancestor, as a **JTree** does.
 
 ``` java
 // The selection is over the visible nodes, by item
@@ -9676,7 +9764,7 @@ model.nodes().predicate().clear();
 
 ##### <a href="#_control" class="anchor"></a>Control
 
-<img src="https://codion.is/doc/0.18.96/manual/control-diagram.svg" width="201" height="62" alt="control diagram" />
+<img src="https://codion.is/doc/0.18.97/manual/control-diagram.svg" width="201" height="62" alt="control diagram" />
 
 ``` java
 State somethingEnabledState = State.state(true);
@@ -9706,7 +9794,7 @@ JButton somethingElseButton = new JButton(actionControl);
 
 ##### <a href="#_togglecontrol" class="anchor"></a>ToggleControl
 
-A [ToggleControl](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/control/ToggleControl.html) toggles a boolean value, a nullable one in the order false, null, true. Performing it toggles the value, so it can be bound to a key or based on a plain button, while a toggle button or a toggle menu item based on it has its value linked to the button, which toggles it.
+A [ToggleControl](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/control/ToggleControl.html) toggles a boolean value, a nullable one in the order false, null, true. Performing it toggles the value, so it can be bound to a key or based on a plain button, while a toggle button or a toggle menu item based on it has its value linked to the button, which toggles it.
 
 ``` java
 State state = State.state();
@@ -9794,7 +9882,7 @@ JPanel buttonPanel = Components.buttonPanel()
 
 #### <a href="#_input_components" class="anchor"></a>2.6.5. Input Components
 
-Binding model data to UI components is accomplished by linking a [Value](https://codion.is/doc/0.18.96/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.html) instance to an instance of its subclass [ComponentValue](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/value/ComponentValue.html), which represents a value based on an input component.
+Binding model data to UI components is accomplished by linking a [Value](https://codion.is/doc/0.18.97/api/is.codion.common.reactive/is/codion/common/reactive/value/Value.html) instance to an instance of its subclass [ComponentValue](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/value/ComponentValue.html), which represents a value based on an input component.
 
 ``` java
 //a nullable integer value, initialized to 42
@@ -10063,21 +10151,21 @@ model.items().refresh();
 
 <a href="#_completion" class="anchor"></a>Completion
 
-[Completion](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.html) provides a way to enable completion for combo boxes.
+[Completion](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.html) provides a way to enable completion for combo boxes.
 
 The available completion modes are:
 
-[Completion.Mode#AUTOCOMPLETE](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.Mode.html)
+[Completion.Mode#AUTOCOMPLETE](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.Mode.html)
 
-[Completion.Mode#MAXIMUM_MATCH](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.Mode.html)
+[Completion.Mode#MAXIMUM_MATCH](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.Mode.html)
 
-Combo boxes created via [Components](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/Components.html) have completion enabled by default, with [MAXIMUM_MATCH](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.Mode.html) being the default completion mode.
+Combo boxes created via [Components](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/Components.html) have completion enabled by default, with [MAXIMUM_MATCH](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.Mode.html) being the default completion mode.
 
-The default completion mode is controlled via the [Completion.MODE](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.html#MODE) configuration value.
+The default completion mode is controlled via the [Completion.MODE](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.html#MODE) configuration value.
 
 <a href="#_normalization" class="anchor"></a>Normalization
 
-Strings are normalized by default during completion, that is, accents are removed, i.e. **á**, **í** and **ú** become **a**, **i** and **u**. To enable accented character sensitivity, normalization can be turned off, either globally via the [Completion.NORMALIZE](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.html#NORMALIZE) configuration value or individually via the combo box builder.
+Strings are normalized by default during completion, that is, accents are removed, i.e. **á**, **í** and **ú** become **a**, **i** and **u**. To enable accented character sensitivity, normalization can be turned off, either globally via the [Completion.NORMALIZE](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/combobox/Completion.html#NORMALIZE) configuration value or individually via the combo box builder.
 
 ``` java
 SwingFilterComboBoxModel<String> model =
@@ -10166,7 +10254,7 @@ personPanelValue.link(personValue);
 
 ##### <a href="#_examples_10" class="anchor"></a>Examples
 
-[Input components](https://codion.is/doc/0.18.96/tutorials/input-components.html#_input_components)
+[Input components](https://codion.is/doc/0.18.97/tutorials/input-components.html#_input_components)
 
 #### <a href="#_dialogs" class="anchor"></a>2.6.6. Dialogs
 
@@ -10353,7 +10441,7 @@ The `.delay()` method accepts two parameters: the delay before showing the dialo
 
   <div class="paragraph">
 
-  [ProgressWorkerDialogBuilder.SHOW_DELAY](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/dialog/ProgressWorkerDialogBuilder.html#SHOW_DELAY)
+  [ProgressWorkerDialogBuilder.SHOW_DELAY](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/dialog/ProgressWorkerDialogBuilder.html#SHOW_DELAY)
 
   </div>
 
@@ -10361,7 +10449,7 @@ The `.delay()` method accepts two parameters: the delay before showing the dialo
 
   <div class="paragraph">
 
-  [ProgressWorkerDialogBuilder.HIDE_DELAY](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/dialog/ProgressWorkerDialogBuilder.html#HIDE_DELAY)
+  [ProgressWorkerDialogBuilder.HIDE_DELAY](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/dialog/ProgressWorkerDialogBuilder.html#HIDE_DELAY)
 
   </div>
 
@@ -10382,7 +10470,7 @@ Codion provides a few classes with miscellanous utility functions.
 
 #### <a href="#_taskscheduler" class="anchor"></a>2.7.1. TaskScheduler
 
-[TaskScheduler](https://codion.is/doc/0.18.96/api/is.codion.common.utilities/is/codion/common/utilities/scheduler/TaskScheduler.html) provides a simple, lightweight way to execute tasks periodically on a background thread.
+[TaskScheduler](https://codion.is/doc/0.18.97/api/is.codion.common.utilities/is/codion/common/utilities/scheduler/TaskScheduler.html) provides a simple, lightweight way to execute tasks periodically on a background thread.
 
 ##### <a href="#_basic_usage_2" class="anchor"></a>Basic Usage
 
@@ -10503,19 +10591,19 @@ All scheduler threads are daemon threads by default, so they won’t prevent JVM
 
 #### <a href="#_ui" class="anchor"></a>2.7.2. UI
 
-[Components](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/Components.html)
+[Components](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/Components.html)
 
-[TextComponents](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/text/TextComponents.html)
+[TextComponents](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/component/text/TextComponents.html)
 
-[Dialogs](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/dialog/Dialogs.html)
+[Dialogs](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/dialog/Dialogs.html)
 
-[KeyEvents](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/key/KeyEvents.html)
+[KeyEvents](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/key/KeyEvents.html)
 
-[Layouts](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/layout/Layouts.html)
+[Layouts](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/layout/Layouts.html)
 
-[Utilities](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/Utilities.html)
+[Utilities](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/Utilities.html)
 
-[Windows](https://codion.is/doc/0.18.96/api/is.codion.swing.common.ui/is/codion/swing/common/ui/window/Windows.html)
+[Windows](https://codion.is/doc/0.18.97/api/is.codion.swing.common.ui/is/codion/swing/common/ui/window/Windows.html)
 
-Version 0.18.96  
+Version 0.18.97  
 
